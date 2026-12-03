@@ -1,0 +1,75 @@
+{
+  "tool": "Yosys 0.70",
+  "command": "synth_xilinx -family xc7 -flatten -noiopad -noclkbuf -top <controller>",
+  "scope": "Controller alone with all ports exposed; XC7 pre-placement primitives. Each fixed table supports both one and four jobs. The single writable TTA netlist accepts all program images.",
+  "controllers": {
+    "tta_all_images": {
+      "top": "tta_control",
+      "primitive_counts": {
+        "CARRY4": 10,
+        "FDRE": 62,
+        "INV": 15,
+        "LUT2": 25,
+        "LUT3": 37,
+        "LUT4": 56,
+        "LUT5": 119,
+        "LUT6": 149,
+        "RAM64M": 104
+      },
+      "source_sha256_lf": {
+        "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d"
+      }
+    },
+    "fixed_stock": {
+      "top": "dedicated",
+      "primitive_counts": {
+        "CARRY4": 5,
+        "FDRE": 21,
+        "INV": 1,
+        "LUT2": 90,
+        "LUT3": 74,
+        "LUT4": 166,
+        "LUT5": 134,
+        "LUT6": 94
+      },
+      "source_sha256_lf": {
+        "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+        "dedicated_table.svh": "0026799c2191d0040bdf613bf78d174ee2d15dfbbe501b2594bd495feae63abf"
+      }
+    },
+    "fixed_fixed_writes": {
+      "top": "dedicated",
+      "primitive_counts": {
+        "CARRY4": 5,
+        "FDRE": 21,
+        "INV": 1,
+        "LUT2": 95,
+        "LUT3": 99,
+        "LUT4": 141,
+        "LUT5": 111,
+        "LUT6": 83
+      },
+      "source_sha256_lf": {
+        "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+        "dedicated_table.svh": "8bf624410b6ef991ae34fc44d8ca9f82cbb1420b389a3f7932bad2cca4124307"
+      }
+    },
+    "fixed_packed": {
+      "top": "dedicated",
+      "primitive_counts": {
+        "CARRY4": 5,
+        "FDRE": 21,
+        "INV": 1,
+        "LUT2": 97,
+        "LUT3": 82,
+        "LUT4": 140,
+        "LUT5": 90,
+        "LUT6": 67
+      },
+      "source_sha256_lf": {
+        "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+        "dedicated_table.svh": "423f16063b22bf56056ded80e77daf822925d9ea3ace6e5cf310fc3842b9b04a"
+      }
+    }
+  }
+}

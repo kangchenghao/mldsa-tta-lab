@@ -8,6 +8,26 @@ proc ::matrix_lab::note {dir message} {
     puts $message
 }
 
+proc ::matrix_lab::record_inputs {root dest} {
+    set sources {run_all.tcl tests/parent_tb.sv tests/programs.svh}
+    foreach pattern {rtl/*.sv rtl/*.svh vectors/*.hex vivado/*.tcl} {
+        foreach path [glob -nocomplain -directory $root $pattern] {
+            lappend sources [string range $path [expr {[string length $root]+1}] end]
+        }
+    }
+    set out [open [file join $dest input_sources.tsv] w]
+    try {
+        puts $out "relative_path\tbytes\tcrc32"
+        foreach source [lsort -unique $sources] {
+            set in [open [file join $root $source] rb]
+            try {set bytes [read $in]} finally {close $in}
+            puts $out "$source\t[string length $bytes]\t[format %08x [zlib crc32 $bytes]]"
+        }
+    } finally {
+        close $out
+    }
+}
+
 proc ::matrix_lab::main {root} {
     set part xc7k325tffg676-2
     set period 10.0
@@ -17,6 +37,7 @@ proc ::matrix_lab::main {root} {
     file mkdir $dest $work
     note $dest "Vivado [version -short], $part, ${period}ns, same-clock registered parent"
     note $dest "Return this folder: $dest"
+    record_inputs $root $dest
     if {[catch {::matrix_xsim::run $root [file join $dest simulation] [file join $work simulation]} simulation]} {
         note $dest "SIMULATION FAILED: $simulation"
         error "Simulation stopped. Return $dest"

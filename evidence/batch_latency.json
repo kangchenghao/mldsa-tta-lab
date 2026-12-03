@@ -1,0 +1,82 @@
+{
+  "jobs": 4,
+  "selected_job": 0,
+  "matrix_seed_indices": [
+    0,
+    1
+  ],
+  "checked_coefficients_per_case": 6144,
+  "registered_parent_cases": 16,
+  "program_image_sha256": {
+    "throughput": "edc4a29e555660873c93bc03b950dc534c77e23ef2ce9b14166d79e7055cdb13",
+    "early_job": "ee9b8a406c5e8a7d48ccbac850c2dcf304558de6e26a9320d3d49c0dc8830f87",
+    "throughput_smaller_image": "acea5767f25c3abe93041532d8e5ff4d578fc4fbc75ec55f593b56b897715444",
+    "early_job_smaller_image": "b3427edcdd8a8a0e6405fe2e6fceb4e702ebbfeecc981596a34c2d4baba1dfb6"
+  },
+  "results": {
+    "throughput": {
+      "tta": {
+        "first_job_core_cycles": 15011,
+        "batch_core_cycles": 54885,
+        "program_words": 124,
+        "target_visible_from_first_load": 28193,
+        "batch_cold_readback_cycles": 74213
+      },
+      "dedicated": {
+        "first_job_core_cycles": 15011,
+        "batch_core_cycles": 54885,
+        "program_words": 0,
+        "target_visible_from_first_load": 28069,
+        "batch_cold_readback_cycles": 74089
+      }
+    },
+    "early_job": {
+      "tta": {
+        "first_job_core_cycles": 14178,
+        "batch_core_cycles": 55149,
+        "program_words": 127,
+        "target_visible_from_first_load": 27363,
+        "batch_cold_readback_cycles": 74480
+      },
+      "dedicated": {
+        "first_job_core_cycles": 14178,
+        "batch_core_cycles": 55149,
+        "program_words": 0,
+        "target_visible_from_first_load": 27236,
+        "batch_cold_readback_cycles": 74353
+      }
+    },
+    "throughput_smaller_image": {
+      "tta": {
+        "first_job_core_cycles": 15012,
+        "batch_core_cycles": 54885,
+        "program_words": 123,
+        "target_visible_from_first_load": 28193,
+        "batch_cold_readback_cycles": 74212
+      },
+      "dedicated": {
+        "first_job_core_cycles": 15012,
+        "batch_core_cycles": 54885,
+        "program_words": 0,
+        "target_visible_from_first_load": 28070,
+        "batch_cold_readback_cycles": 74089
+      }
+    },
+    "early_job_smaller_image": {
+      "tta": {
+        "first_job_core_cycles": 14179,
+        "batch_core_cycles": 55149,
+        "program_words": 126,
+        "target_visible_from_first_load": 27363,
+        "batch_cold_readback_cycles": 74479
+      },
+      "dedicated": {
+        "first_job_core_cycles": 14179,
+        "batch_core_cycles": 55149,
+        "program_words": 0,
+        "target_visible_from_first_load": 27237,
+        "batch_cold_readback_cycles": 74353
+      }
+    }
+  }
+}

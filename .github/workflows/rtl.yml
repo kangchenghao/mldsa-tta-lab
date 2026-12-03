@@ -27,3 +27,31 @@ jobs:
         run: |
           python3 tools/parallelism.py --json /tmp/measured.json
           diff evidence/parallelism.json /tmp/measured.json
+      - name: Edit a schedule and check output priority
+        run: python3 tests/test_workbench.py
+      - name: Check slot count and schedule packing against RTL
+        run: |
+          python3 tools/issue_width.py --json /tmp/width.json
+          diff -u evidence/issue_width.json /tmp/width.json
+          python3 tools/verify_packing.py --output /tmp/packing.json
+          diff -u evidence/optimized_schedules.json /tmp/packing.json
+      - name: Check live modes, data residency and negative controls
+        run: |
+          python3 tools/shape_switch.py --all-seeds --json /tmp/shapes.json
+          diff -u evidence/shape_switch.json /tmp/shapes.json
+          python3 tools/residency.py --check
+          python3 tools/cached_vector.py --check
+      - name: Verify stronger fixed baselines and batch priority
+        run: |
+          python3 tools/fixed_sequence.py --output /tmp/fixed-sequence.json
+          diff -u evidence/fixed_sequence.json /tmp/fixed-sequence.json
+          python3 tools/batch_latency.py --output /tmp/batch-latency.json
+          diff -u evidence/batch_latency.json /tmp/batch-latency.json
+      - name: Verify a narrow writable control store and tiled matrices
+        run: |
+          python3 tools/literal_width.py --parent
+          python3 tools/tiling.py --quick --check evidence/tiling.json
+      - name: Verify deferred inverse normalization, including negative controls
+        run: |
+          python3 experiments/inverse-normalize/run.py --check
+          python3 experiments/inverse-normalize/combined.py --check

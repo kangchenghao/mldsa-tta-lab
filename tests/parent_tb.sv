@@ -28,6 +28,20 @@ module parent_tb #(parameter PROGRAMMABLE=1);
     reg [31:0] previous_core_word;
     reg previous_core_valid, previous_read=0, delayed_read=0;
     reg finished=0;
+    reg workbench;
+    integer first_row, override_words, measured_tick;
+    reg [8*256-1:0] program_name;
+
+    // Optional host layout for the workbench. Swapping rows is its own inverse.
+    function integer host_word(input integer index, words_per_row);
+        integer row;
+        begin
+            row=(index / words_per_row) % 6;
+            if (row==0) host_word=index+first_row*words_per_row;
+            else if (row==first_row) host_word=index-first_row*words_per_row;
+            else host_word=index;
+        end
+    endfunction
 
     task send_load(input integer section, index, input [22:0] word_value);
         begin
@@ -44,11 +58,21 @@ module parent_tb #(parameter PROGRAMMABLE=1);
         needed=jobs*1536;
         size=PROGRAMMABLE ? (batch4 ? `TTA_COUNT_4 : `TTA_COUNT_1) : 0;
         base=batch4 ? `TTA_BASE_4 : 0;
+        workbench=$test$plusargs("WORKBENCH");
+        first_row=0;
+        if ($value$plusargs("HOST_FIRST_ROW=%d",first_row) &&
+            (!workbench || first_row<0 || first_row>5)) $fatal(1,"invalid host row map");
+        if ($value$plusargs("WORDS=%d",override_words)) begin
+            if (!workbench || !PROGRAMMABLE || override_words<1 ||
+                override_words>(batch4 ? 192 : 64)) $fatal(1,"invalid program length");
+            size=override_words;
+        end
         $readmemh($sformatf("vectors/matrix-%0d.hex",seed),matrix);
         $readmemh($sformatf("vectors/expected-%0d.hex",seed),gold);
         $readmemh("vectors/y.hex",y);
         $readmemh("vectors/zetas.hex",twiddles);
-        $readmemh("vectors/programs.hex",program_image);
+        if ($value$plusargs("PROGRAM=%s",program_name)) $readmemh(program_name,program_image);
+        else $readmemh("vectors/programs.hex",program_image);
         repeat(3) @(negedge clk);
         reset=0;
         @(negedge clk);
@@ -68,7 +92,7 @@ module parent_tb #(parameter PROGRAMMABLE=1);
             endcase
             for (i=0;i<length;i=i+1)
                 case (region)
-                    0: send_load(region,i,matrix[i]);
+                    0: send_load(region,i,matrix[host_word(i,1280)]);
                     1: send_load(region,i,y[i]);
                     2: send_load(region,i,twiddles[i]);
                 endcase
@@ -90,7 +114,7 @@ module parent_tb #(parameter PROGRAMMABLE=1);
         start=0; cfg_we=0; load_valid=0;
         while (visible < needed) @(negedge clk);
         for (i=0;i<needed;i=i+1) begin
-            out_read_en=1; out_read_addr=i;
+            out_read_en=1; out_read_addr=host_word(i,256);
             @(negedge clk);
         end
         out_read_en=0;
@@ -105,7 +129,7 @@ module parent_tb #(parameter PROGRAMMABLE=1);
         to_visible=last_visible-first_load+1;
         to_readback=last_readback-first_load+1;
         if (core_start!=host_start+1 || last_visible!=last_write+1 ||
-            core_compute!=(batch4 ? 54885 : 14178) ||
+            (!workbench && core_compute!=(batch4 ? 54885 : 14178)) ||
             to_visible!=accepted_loads+accepted_cfg+parent_compute ||
             to_readback!=to_visible+needed+2)
             $fatal(1,"parent or core boundary cycle changed");
@@ -131,7 +155,7 @@ module parent_tb #(parameter PROGRAMMABLE=1);
 
     always @(posedge clk) begin
         edge_no=edge_no+1;
-        if (edge_no>100000) $fatal(1,"parent benchmark timeout");
+        if (edge_no>(workbench ? 300000 : 100000)) $fatal(1,"parent benchmark timeout");
         if (!finished) begin
             if (!reset && load_ready && load_valid && first_load<0) first_load=edge_no;
             if (!reset && load_ready && start && !load_valid && !cfg_we) begin
@@ -147,16 +171,32 @@ module parent_tb #(parameter PROGRAMMABLE=1);
                 accepted_loads=accepted_loads+1;
             end
             if (dut.core_cfg_we===1'b1) accepted_cfg=accepted_cfg+1;
+            if (workbench && core_start>=0) begin
+                measured_tick=edge_no-core_start;
+                if (dut.core.issue[0] && dut.core.x_inv)
+                    $display("I %0d inv %0d %0d -1",measured_tick,dut.core.x_job,dut.core.x_poly);
+                if (dut.core.issue[0] && !dut.core.x_inv)
+                    $display("I %0d fwd %0d -1 %0d",measured_tick,dut.core.x_job,dut.core.x_poly);
+                if (dut.core.issue[1])
+                    $display("I %0d mac %0d %0d %0d",measured_tick,dut.core.m_job,dut.core.m_row,dut.core.m_col);
+                if (dut.core.issue[2])
+                    $display("I %0d store %0d %0d -1",measured_tick,dut.core.s_job,dut.core.s_row);
+            end
         end
         previous_core_valid=dut.core_valid && !reset && !dut.reset_q;
         previous_core_address=dut.core_job*1536+dut.core_row*256+dut.core_index;
         previous_core_word=dut.core_data;
         #1;
+        if (workbench && !finished && core_start>=0) begin
+            if (dut.core.x_done) $display("D %0d ntt",measured_tick);
+            if (dut.core.m_done) $display("D %0d mac",measured_tick);
+            if (dut.core.s_done) $display("D %0d store",measured_tick);
+        end
         if (!finished && dut.core_valid===1'b1) begin
             address=dut.core_job*1536+dut.core_row*256+dut.core_index;
             if ((^address)===1'bx || address>=needed || seen[address] ||
-                (^gold[address])===1'bx || dut.core_data!=={9'd0,gold[address]} ||
-                dut.core.dp.output_words[address]!==gold[address])
+                (^gold[host_word(address,256)])===1'bx || dut.core_data!=={9'd0,gold[host_word(address,256)]} ||
+                dut.core.dp.output_words[address]!==gold[host_word(address,256)])
                 $fatal(1,"physical RAM write mismatch at %0d",address);
             seen[address]=1;
             writes=writes+1;
@@ -168,10 +208,12 @@ module parent_tb #(parameter PROGRAMMABLE=1);
         if (out_valid===1'b1 && !finished) begin
             address=out_job*1536+out_row*256+out_index;
             if (address!==previous_core_address || out_data!==previous_core_word ||
-                (^gold[address])===1'bx || out_data!=={9'd0,gold[address]})
+                (^gold[host_word(address,256)])===1'bx || out_data!=={9'd0,gold[host_word(address,256)]})
                 $fatal(1,"registered output mismatch at %0d",address);
             last_visible=edge_no;
             visible=visible+1;
+            if (workbench && out_index==255)
+                $display("ROW %0d %0d %0d",out_job,(host_word(address,256)/256)%6,edge_no-first_load+1);
         end
         if (reset) begin
             previous_read=0;
@@ -179,8 +221,8 @@ module parent_tb #(parameter PROGRAMMABLE=1);
         end else begin
             if (out_read_valid!==delayed_read) $fatal(1,"readback valid latency");
             if (out_read_valid) begin
-                if (delayed_read_address!=reads || !seen[delayed_read_address] ||
-                    out_read_data!==gold[delayed_read_address]) $fatal(1,"readback mismatch at %0d",delayed_read_address);
+                if (delayed_read_address!=host_word(reads,256) || !seen[delayed_read_address] ||
+                    out_read_data!==gold[reads]) $fatal(1,"readback mismatch at %0d",delayed_read_address);
                 reads=reads+1;
                 last_readback=edge_no;
             end

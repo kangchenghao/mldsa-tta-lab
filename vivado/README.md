@@ -9,7 +9,7 @@ source run_all.tcl
 
 The script runs eight parent testbench simulations, then routes the dedicated and programmable versions of the same registered parent. Both use one implementation thread, the same `xc7k325tffg676-2`, a 10 ns clock and a single external BUFG site. The 0 ns minimum and 2 ns maximum interface delays apply to the outer parent ports. There are no false-path or multicycle exceptions. The launch registers and the accelerator use the same clock.
 
-**Return the entire `return_reports/<run-id>` folder**, including when a case fails. It contains the raw timing, utilization and DRC reports, the input constraints, simulation logs and the two summaries. Large routed checkpoints stay under `runs/<run-id>`. The experiment performs no board programming.
+**Return the entire `return_reports/<run-id>` folder**, including when a case fails. It contains the raw timing, utilization and DRC reports, input constraints, simulation logs and two summaries. Keep `input_sources.tsv` in the returned folder so byte counts and CRC32 can tie the run to the source archive even on machines without Git. Large routed checkpoints stay under `runs/<run-id>`.
 
 ## Read the measurements
 

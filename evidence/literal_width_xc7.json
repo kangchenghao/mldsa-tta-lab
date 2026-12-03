@@ -1,0 +1,327 @@
+{
+  "scope": "Original, port adapter and narrower store compared on identical legal literal words. Each optional map is a standalone XC7 controller before placement.",
+  "profiles": {
+    "1": {
+      "packet_bits": 28,
+      "issued_packets": {
+        "1": 47,
+        "4": 188
+      },
+      "compared_clock_edges": 68792,
+      "encoded_program_bits": {
+        "1": 1316,
+        "4": 5264
+      },
+      "port_adapter_mapping": {
+        "top": "tta_literal",
+        "primitive_counts": {
+          "CARRY4": 10,
+          "FDRE": 62,
+          "INV": 15,
+          "LUT2": 28,
+          "LUT3": 26,
+          "LUT4": 55,
+          "LUT5": 130,
+          "LUT6": 149,
+          "RAM64M": 104
+        },
+        "source_sha256_lf": {
+          "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+          "tta_literal.sv": "1dc34f8b0c84ec5704eafb8af6897f7668df295abcc5bb1e80ac9acdb11359b2"
+        }
+      },
+      "narrow_store_mapping": {
+        "top": "tta_literal_native",
+        "primitive_counts": {
+          "CARRY4": 7,
+          "FDRE": 26,
+          "INV": 15,
+          "LUT2": 39,
+          "LUT3": 16,
+          "LUT4": 4,
+          "LUT5": 6,
+          "LUT6": 53,
+          "RAM64M": 40
+        },
+        "source_sha256_lf": {
+          "tta_literal_native.sv": "8edfdbaf1de5e2a9b817a3639cadb159f03946d1685c861fa517619792459bbc"
+        }
+      },
+      "matched_fixed_mapping": {
+        "top": "dedicated",
+        "primitive_counts": {
+          "CARRY4": 5,
+          "FDRE": 21,
+          "INV": 1,
+          "LUT2": 79,
+          "LUT3": 101,
+          "LUT4": 176,
+          "LUT5": 146,
+          "LUT6": 73
+        },
+        "source_sha256_lf": {
+          "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+          "dedicated_table.svh": "461c5ae21ce7346fb591cf2c886538c69c2ddb15bca5b9a3058681df68ed8603"
+        }
+      }
+    },
+    "2": {
+      "packet_bits": 39,
+      "issued_packets": {
+        "1": 38,
+        "4": 145
+      },
+      "compared_clock_edges": 68831,
+      "encoded_program_bits": {
+        "1": 1482,
+        "4": 5655
+      },
+      "port_adapter_mapping": {
+        "top": "tta_literal",
+        "primitive_counts": {
+          "CARRY4": 10,
+          "FDRE": 62,
+          "INV": 15,
+          "LUT2": 36,
+          "LUT3": 26,
+          "LUT4": 49,
+          "LUT5": 131,
+          "LUT6": 151,
+          "RAM64M": 104
+        },
+        "source_sha256_lf": {
+          "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+          "tta_literal.sv": "1dc34f8b0c84ec5704eafb8af6897f7668df295abcc5bb1e80ac9acdb11359b2"
+        }
+      },
+      "narrow_store_mapping": {
+        "top": "tta_literal_native",
+        "primitive_counts": {
+          "CARRY4": 8,
+          "FDRE": 26,
+          "INV": 15,
+          "LUT2": 32,
+          "LUT3": 6,
+          "LUT4": 24,
+          "LUT5": 13,
+          "LUT6": 64,
+          "RAM64M": 52
+        },
+        "source_sha256_lf": {
+          "tta_literal_native.sv": "575f92e9062f6a412029e41dbda7659d800d118e8921ea62971936f8d5a469dc"
+        }
+      },
+      "matched_fixed_mapping": {
+        "top": "dedicated",
+        "primitive_counts": {
+          "CARRY4": 5,
+          "FDRE": 21,
+          "INV": 1,
+          "LUT1": 1,
+          "LUT2": 104,
+          "LUT3": 89,
+          "LUT4": 128,
+          "LUT5": 138,
+          "LUT6": 82,
+          "MUXF7": 1
+        },
+        "source_sha256_lf": {
+          "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+          "dedicated_table.svh": "a61b331059d6937e8079c3e8d3d5dd26f4dd3caa871bfab842f7fc6ad0bd4708"
+        }
+      }
+    },
+    "3": {
+      "packet_bits": 50,
+      "issued_packets": {
+        "1": 34,
+        "4": 123
+      },
+      "compared_clock_edges": 69018,
+      "encoded_program_bits": {
+        "1": 1700,
+        "4": 6150
+      },
+      "port_adapter_mapping": {
+        "top": "tta_literal",
+        "primitive_counts": {
+          "CARRY4": 10,
+          "FDRE": 62,
+          "INV": 15,
+          "LUT2": 27,
+          "LUT3": 30,
+          "LUT4": 57,
+          "LUT5": 125,
+          "LUT6": 149,
+          "RAM64M": 104
+        },
+        "source_sha256_lf": {
+          "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+          "tta_literal.sv": "1dc34f8b0c84ec5704eafb8af6897f7668df295abcc5bb1e80ac9acdb11359b2"
+        }
+      },
+      "narrow_store_mapping": {
+        "top": "tta_literal_native",
+        "primitive_counts": {
+          "CARRY4": 9,
+          "FDRE": 26,
+          "INV": 15,
+          "LUT2": 36,
+          "LUT3": 7,
+          "LUT4": 4,
+          "LUT5": 9,
+          "LUT6": 101,
+          "RAM64M": 68
+        },
+        "source_sha256_lf": {
+          "tta_literal_native.sv": "7593485989a2fb5e821a77de5b809e7e93f486a0876a2581d48b1180bb58ee42"
+        }
+      },
+      "matched_fixed_mapping": {
+        "top": "dedicated",
+        "primitive_counts": {
+          "CARRY4": 5,
+          "FDRE": 21,
+          "INV": 1,
+          "LUT2": 97,
+          "LUT3": 82,
+          "LUT4": 140,
+          "LUT5": 90,
+          "LUT6": 67
+        },
+        "source_sha256_lf": {
+          "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+          "dedicated_table.svh": "8669e38a77661c367bff55642eb124f2211672d9218f7a874b5d43f6e19598d2"
+        }
+      }
+    }
+  },
+  "tool": "Yosys 0.70",
+  "command": "synth_xilinx -family xc7 -flatten -noiopad -noclkbuf -top <controller>",
+  "full_width_map": {
+    "top": "tta_control",
+    "primitive_counts": {
+      "CARRY4": 10,
+      "FDRE": 62,
+      "INV": 15,
+      "LUT2": 25,
+      "LUT3": 37,
+      "LUT4": 56,
+      "LUT5": 119,
+      "LUT6": 149,
+      "RAM64M": 104
+    },
+    "source_sha256_lf": {
+      "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d"
+    }
+  },
+  "fixed_stock_map": {
+    "top": "dedicated",
+    "primitive_counts": {
+      "CARRY4": 5,
+      "FDRE": 21,
+      "INV": 1,
+      "LUT2": 90,
+      "LUT3": 74,
+      "LUT4": 166,
+      "LUT5": 134,
+      "LUT6": 94
+    },
+    "source_sha256_lf": {
+      "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+      "dedicated_table.svh": "0026799c2191d0040bdf613bf78d174ee2d15dfbbe501b2594bd495feae63abf"
+    }
+  },
+  "narrow_1_lane_parent_rtl": {
+    "matrix_seed_indices": [
+      0,
+      1
+    ],
+    "jobs": {
+      "1": {
+        "tta": {
+          "core_cycles": 14178,
+          "program_words": 47,
+          "cold_readback_cycles": 24981,
+          "checked_coefficients": 1536
+        },
+        "dedicated": {
+          "core_cycles": 14178,
+          "program_words": 0,
+          "cold_readback_cycles": 24934,
+          "checked_coefficients": 1536
+        }
+      },
+      "4": {
+        "tta": {
+          "core_cycles": 54885,
+          "program_words": 188,
+          "cold_readback_cycles": 74277,
+          "checked_coefficients": 6144
+        },
+        "dedicated": {
+          "core_cycles": 54885,
+          "program_words": 0,
+          "cold_readback_cycles": 74089,
+          "checked_coefficients": 6144
+        }
+      }
+    }
+  },
+  "registered_parent_mapping": {
+    "full": {
+      "top": "mldsa_parent",
+      "primitive_counts": {
+        "CARRY4": 166,
+        "DSP48E1": 4,
+        "FDRE": 1813,
+        "FDSE": 12,
+        "INV": 149,
+        "LUT2": 719,
+        "LUT3": 2957,
+        "LUT4": 1130,
+        "LUT5": 1361,
+        "LUT6": 653,
+        "RAM64M": 104,
+        "RAMB18E1": 10,
+        "RAMB36E1": 51,
+        "SRL16E": 70
+      },
+      "source_sha256_lf": {
+        "datapath.sv": "e5c968df4af62ca1fadce9479e40b9e29138366b396379f5f0bd2609393c289b",
+        "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+        "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+        "mldsa_accel.sv": "322db471dc113efbac061cde7553140a23710993e68ebed8e2b5e1823026cdf5",
+        "parent.sv": "24fbbdcd56376e9e3fba458787b80397b4e316fde48a7e9a3b4ad88d508e6ff6",
+        "dedicated_table.svh": "0026799c2191d0040bdf613bf78d174ee2d15dfbbe501b2594bd495feae63abf"
+      }
+    },
+    "narrow": {
+      "top": "mldsa_parent",
+      "primitive_counts": {
+        "CARRY4": 163,
+        "DSP48E1": 4,
+        "FDRE": 1728,
+        "FDSE": 12,
+        "INV": 149,
+        "LUT2": 684,
+        "LUT3": 2918,
+        "LUT4": 1158,
+        "LUT5": 1262,
+        "LUT6": 560,
+        "RAM64M": 40,
+        "RAMB18E1": 10,
+        "RAMB36E1": 51,
+        "SRL16E": 70
+      },
+      "source_sha256_lf": {
+        "datapath.sv": "e5c968df4af62ca1fadce9479e40b9e29138366b396379f5f0bd2609393c289b",
+        "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+        "tta_control.sv": "285bd681aef18b9450eb7015d224e8f5c6c161df90dcdd2ecc03e3a8a733fc0e",
+        "mldsa_accel.sv": "a5499603ac3f3d11d756939d7586fd293be38653ae8619f59bafd9326cb46ef7",
+        "parent.sv": "24fbbdcd56376e9e3fba458787b80397b4e316fde48a7e9a3b4ad88d508e6ff6",
+        "dedicated_table.svh": "0026799c2191d0040bdf613bf78d174ee2d15dfbbe501b2594bd495feae63abf"
+      }
+    }
+  }
+}

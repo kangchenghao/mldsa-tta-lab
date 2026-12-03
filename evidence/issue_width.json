@@ -1,0 +1,101 @@
+{
+  "scope": "Unchanged four-slot hardware. Literal programs leave unused lanes zero. The dedicated controller is recompiled for each identical issue schedule.",
+  "matrix_seed_indices": [
+    0,
+    1
+  ],
+  "results": {
+    "1": {
+      "stock": {
+        "max_active_slots": 4,
+        "max_simultaneous_triggers": 3,
+        "register_moves": 90,
+        "peak_in_flight_engines": 3,
+        "core_cycles": 14178,
+        "above_compute_bound": 0,
+        "config_words": 42,
+        "tta_cold_readback": 24976,
+        "fixed_cold_readback": 24934
+      },
+      "literal-1": {
+        "max_active_slots": 1,
+        "max_simultaneous_triggers": 1,
+        "register_moves": 0,
+        "peak_in_flight_engines": 3,
+        "core_cycles": 14178,
+        "above_compute_bound": 0,
+        "config_words": 47,
+        "tta_cold_readback": 24981,
+        "fixed_cold_readback": 24934
+      },
+      "literal-2": {
+        "max_active_slots": 2,
+        "max_simultaneous_triggers": 2,
+        "register_moves": 0,
+        "peak_in_flight_engines": 3,
+        "core_cycles": 14178,
+        "above_compute_bound": 0,
+        "config_words": 38,
+        "tta_cold_readback": 24972,
+        "fixed_cold_readback": 24934
+      },
+      "literal-3": {
+        "max_active_slots": 3,
+        "max_simultaneous_triggers": 3,
+        "register_moves": 0,
+        "peak_in_flight_engines": 3,
+        "core_cycles": 14178,
+        "above_compute_bound": 0,
+        "config_words": 34,
+        "tta_cold_readback": 24968,
+        "fixed_cold_readback": 24934
+      }
+    },
+    "4": {
+      "stock": {
+        "max_active_slots": 4,
+        "max_simultaneous_triggers": 3,
+        "register_moves": 368,
+        "peak_in_flight_engines": 3,
+        "core_cycles": 54885,
+        "above_compute_bound": 0,
+        "config_words": 166,
+        "tta_cold_readback": 74255,
+        "fixed_cold_readback": 74089
+      },
+      "literal-1": {
+        "max_active_slots": 1,
+        "max_simultaneous_triggers": 1,
+        "register_moves": 0,
+        "peak_in_flight_engines": 3,
+        "core_cycles": 54885,
+        "above_compute_bound": 0,
+        "config_words": 188,
+        "tta_cold_readback": 74277,
+        "fixed_cold_readback": 74089
+      },
+      "literal-2": {
+        "max_active_slots": 2,
+        "max_simultaneous_triggers": 2,
+        "register_moves": 0,
+        "peak_in_flight_engines": 3,
+        "core_cycles": 54885,
+        "above_compute_bound": 0,
+        "config_words": 145,
+        "tta_cold_readback": 74234,
+        "fixed_cold_readback": 74089
+      },
+      "literal-3": {
+        "max_active_slots": 3,
+        "max_simultaneous_triggers": 3,
+        "register_moves": 0,
+        "peak_in_flight_engines": 3,
+        "core_cycles": 54885,
+        "above_compute_bound": 0,
+        "config_words": 123,
+        "tta_cold_readback": 74212,
+        "fixed_cold_readback": 74089
+      }
+    }
+  }
+}

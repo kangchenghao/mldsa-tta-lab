@@ -1,0 +1,197 @@
+{
+  "tool": "Yosys 0.70",
+  "command": "synth_xilinx -family xc7 -flatten -noiopad -noclkbuf -top <top>",
+  "scope": "XC7 pre-placement; report both the isolated controller and the flattened registered parent with unrestricted host inputs. Fixed control can prune datapath address banks outside its reachable schedules.",
+  "variants": {
+    "tta": {
+      "controller": {
+        "top": "tta_control",
+        "primitive_counts": {
+          "CARRY4": 10,
+          "FDRE": 62,
+          "INV": 15,
+          "LUT2": 25,
+          "LUT3": 37,
+          "LUT4": 56,
+          "LUT5": 119,
+          "LUT6": 149,
+          "RAM64M": 104
+        },
+        "source_sha256_lf": {
+          "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d"
+        }
+      },
+      "parent": {
+        "top": "mldsa_parent",
+        "primitive_counts": {
+          "CARRY4": 166,
+          "DSP48E1": 4,
+          "FDRE": 1813,
+          "FDSE": 12,
+          "INV": 149,
+          "LUT2": 719,
+          "LUT3": 2957,
+          "LUT4": 1130,
+          "LUT5": 1361,
+          "LUT6": 653,
+          "RAM64M": 104,
+          "RAMB18E1": 10,
+          "RAMB36E1": 51,
+          "SRL16E": 70
+        },
+        "source_sha256_lf": {
+          "datapath.sv": "e5c968df4af62ca1fadce9479e40b9e29138366b396379f5f0bd2609393c289b",
+          "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+          "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+          "mldsa_accel.sv": "322db471dc113efbac061cde7553140a23710993e68ebed8e2b5e1823026cdf5",
+          "parent.sv": "24fbbdcd56376e9e3fba458787b80397b4e316fde48a7e9a3b4ad88d508e6ff6",
+          "dedicated_table.svh": "0026799c2191d0040bdf613bf78d174ee2d15dfbbe501b2594bd495feae63abf"
+        }
+      }
+    },
+    "fixed_both": {
+      "controller": {
+        "top": "dedicated",
+        "primitive_counts": {
+          "CARRY4": 5,
+          "FDRE": 21,
+          "INV": 1,
+          "LUT2": 39,
+          "LUT3": 28,
+          "LUT4": 54,
+          "LUT5": 37,
+          "LUT6": 32
+        },
+        "source_sha256_lf": {
+          "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+          "dedicated_table.svh": "e10cf3cf3ac427c7c48e6cf0c320259a5ef07f098d11edc175671bdd32ab30f6"
+        }
+      },
+      "parent": {
+        "top": "mldsa_parent",
+        "primitive_counts": {
+          "CARRY4": 151,
+          "DSP48E1": 4,
+          "FDRE": 910,
+          "FDSE": 12,
+          "INV": 135,
+          "LUT1": 36,
+          "LUT2": 578,
+          "LUT3": 811,
+          "LUT4": 347,
+          "LUT5": 1198,
+          "LUT6": 439,
+          "MUXF7": 534,
+          "MUXF8": 264,
+          "RAMB18E1": 10,
+          "RAMB36E1": 19,
+          "SRL16E": 70
+        },
+        "source_sha256_lf": {
+          "datapath.sv": "e5c968df4af62ca1fadce9479e40b9e29138366b396379f5f0bd2609393c289b",
+          "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+          "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+          "mldsa_accel.sv": "322db471dc113efbac061cde7553140a23710993e68ebed8e2b5e1823026cdf5",
+          "parent.sv": "24fbbdcd56376e9e3fba458787b80397b4e316fde48a7e9a3b4ad88d508e6ff6",
+          "dedicated_table.svh": "e10cf3cf3ac427c7c48e6cf0c320259a5ef07f098d11edc175671bdd32ab30f6"
+        }
+      }
+    },
+    "fixed_6x5_only": {
+      "controller": {
+        "top": "dedicated",
+        "primitive_counts": {
+          "CARRY4": 5,
+          "FDRE": 20,
+          "INV": 1,
+          "LUT2": 45,
+          "LUT3": 32,
+          "LUT4": 52,
+          "LUT5": 29,
+          "LUT6": 20
+        },
+        "source_sha256_lf": {
+          "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+          "dedicated_table.svh": "4086d94e29cea7be972f0832789df7246e0544c693042531226d4c166041f480"
+        }
+      },
+      "parent": {
+        "top": "mldsa_parent",
+        "primitive_counts": {
+          "CARRY4": 151,
+          "DSP48E1": 4,
+          "FDRE": 910,
+          "FDSE": 12,
+          "INV": 135,
+          "LUT1": 38,
+          "LUT2": 529,
+          "LUT3": 808,
+          "LUT4": 338,
+          "LUT5": 1227,
+          "LUT6": 428,
+          "MUXF7": 536,
+          "MUXF8": 265,
+          "RAMB18E1": 10,
+          "RAMB36E1": 19,
+          "SRL16E": 70
+        },
+        "source_sha256_lf": {
+          "datapath.sv": "e5c968df4af62ca1fadce9479e40b9e29138366b396379f5f0bd2609393c289b",
+          "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+          "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+          "mldsa_accel.sv": "322db471dc113efbac061cde7553140a23710993e68ebed8e2b5e1823026cdf5",
+          "parent.sv": "24fbbdcd56376e9e3fba458787b80397b4e316fde48a7e9a3b4ad88d508e6ff6",
+          "dedicated_table.svh": "4086d94e29cea7be972f0832789df7246e0544c693042531226d4c166041f480"
+        }
+      }
+    },
+    "fixed_stock_one_or_four_jobs": {
+      "controller": {
+        "top": "dedicated",
+        "primitive_counts": {
+          "CARRY4": 5,
+          "FDRE": 21,
+          "INV": 1,
+          "LUT2": 90,
+          "LUT3": 74,
+          "LUT4": 166,
+          "LUT5": 134,
+          "LUT6": 94
+        },
+        "source_sha256_lf": {
+          "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+          "dedicated_table.svh": "0026799c2191d0040bdf613bf78d174ee2d15dfbbe501b2594bd495feae63abf"
+        }
+      },
+      "parent": {
+        "top": "mldsa_parent",
+        "primitive_counts": {
+          "CARRY4": 157,
+          "DSP48E1": 4,
+          "FDRE": 1686,
+          "FDSE": 12,
+          "INV": 135,
+          "LUT1": 104,
+          "LUT2": 728,
+          "LUT3": 2000,
+          "LUT4": 1759,
+          "LUT5": 2790,
+          "LUT6": 1438,
+          "MUXF7": 1428,
+          "MUXF8": 440,
+          "RAMB18E1": 10,
+          "RAMB36E1": 51,
+          "SRL16E": 70
+        },
+        "source_sha256_lf": {
+          "datapath.sv": "e5c968df4af62ca1fadce9479e40b9e29138366b396379f5f0bd2609393c289b",
+          "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+          "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+          "mldsa_accel.sv": "322db471dc113efbac061cde7553140a23710993e68ebed8e2b5e1823026cdf5",
+          "parent.sv": "24fbbdcd56376e9e3fba458787b80397b4e316fde48a7e9a3b4ad88d508e6ff6",
+          "dedicated_table.svh": "0026799c2191d0040bdf613bf78d174ee2d15dfbbe501b2594bd495feae63abf"
+        }
+      }
+    }
+  }
+}

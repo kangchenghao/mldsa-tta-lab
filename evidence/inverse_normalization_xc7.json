@@ -1,0 +1,143 @@
+{
+  "tool": "Yosys 0.70",
+  "command": "synth_xilinx -family xc7 -flatten -noiopad -noclkbuf -top mldsa_parent",
+  "scope": "XC7 before placement. Both parents run the same retimed tables per profile. The separate scale_word count includes its 23-bit output register.",
+  "scale_word": {
+    "top": "scale_word",
+    "primitive_counts": {
+      "CARRY4": 8,
+      "FDRE": 23,
+      "INV": 21,
+      "LUT2": 20,
+      "LUT3": 3,
+      "LUT4": 6,
+      "LUT5": 1,
+      "LUT6": 1
+    },
+    "source_sha256_lf": {
+      "inv256.svh": "86ba91a9931d177c2be20cf6b4001f0eb477dc7ac0c544932384b7d9195f0464",
+      "scale_word.sv": "7adb1348ef088d7f465a426764d425d3b360ef34c5f2f10fdf24427acdeb936c"
+    }
+  },
+  "profiles": {
+    "existing": {
+      "dedicated": {
+        "top": "mldsa_parent",
+        "primitive_counts": {
+          "CARRY4": 158,
+          "DSP48E1": 4,
+          "FDRE": 1686,
+          "FDSE": 12,
+          "INV": 135,
+          "LUT2": 731,
+          "LUT3": 3042,
+          "LUT4": 1261,
+          "LUT5": 1370,
+          "LUT6": 633,
+          "RAMB18E1": 10,
+          "RAMB36E1": 51,
+          "SRL16E": 70
+        },
+        "source_sha256_lf": {
+          "datapath.sv": "e5c968df4af62ca1fadce9479e40b9e29138366b396379f5f0bd2609393c289b",
+          "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+          "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+          "mldsa_accel.sv": "322db471dc113efbac061cde7553140a23710993e68ebed8e2b5e1823026cdf5",
+          "parent.sv": "24fbbdcd56376e9e3fba458787b80397b4e316fde48a7e9a3b4ad88d508e6ff6",
+          "dedicated_table.svh": "7e085308393b94bf9ffc8945c30fb8c49807d0bb8a7061faf0dd5b9797919b07"
+        }
+      },
+      "tta": {
+        "top": "mldsa_parent",
+        "primitive_counts": {
+          "CARRY4": 166,
+          "DSP48E1": 4,
+          "FDRE": 1813,
+          "FDSE": 12,
+          "INV": 149,
+          "LUT2": 719,
+          "LUT3": 2957,
+          "LUT4": 1130,
+          "LUT5": 1361,
+          "LUT6": 653,
+          "RAM64M": 104,
+          "RAMB18E1": 10,
+          "RAMB36E1": 51,
+          "SRL16E": 70
+        },
+        "source_sha256_lf": {
+          "datapath.sv": "e5c968df4af62ca1fadce9479e40b9e29138366b396379f5f0bd2609393c289b",
+          "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+          "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+          "mldsa_accel.sv": "322db471dc113efbac061cde7553140a23710993e68ebed8e2b5e1823026cdf5",
+          "parent.sv": "24fbbdcd56376e9e3fba458787b80397b4e316fde48a7e9a3b4ad88d508e6ff6",
+          "dedicated_table.svh": "7e085308393b94bf9ffc8945c30fb8c49807d0bb8a7061faf0dd5b9797919b07"
+        }
+      }
+    },
+    "deferred": {
+      "dedicated": {
+        "top": "mldsa_parent",
+        "primitive_counts": {
+          "CARRY4": 169,
+          "DSP48E1": 4,
+          "FDRE": 1753,
+          "FDSE": 1,
+          "INV": 150,
+          "LUT1": 3,
+          "LUT2": 821,
+          "LUT3": 2956,
+          "LUT4": 1337,
+          "LUT5": 1431,
+          "LUT6": 596,
+          "MUXF7": 3,
+          "RAMB18E1": 10,
+          "RAMB36E1": 51,
+          "SRL16E": 70
+        },
+        "source_sha256_lf": {
+          "datapath.sv": "417cc2cf9e8400b2cd3f3531d29cfdd4b662aaa723c5d7838c22fbd506ac839d",
+          "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+          "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+          "mldsa_accel.sv": "322db471dc113efbac061cde7553140a23710993e68ebed8e2b5e1823026cdf5",
+          "parent.sv": "24fbbdcd56376e9e3fba458787b80397b4e316fde48a7e9a3b4ad88d508e6ff6",
+          "dedicated_table.svh": "57dd5f757b559bb857fb9efd12f2a66c3a6ee545d4cbd21544a5f83a587d8444",
+          "deferred_store.svh": "3a7d503d77b68463ab3b6a3fd0667eb1d8fdedbd532526eb59f4c1ab62cee2dd",
+          "inv256.svh": "86ba91a9931d177c2be20cf6b4001f0eb477dc7ac0c544932384b7d9195f0464"
+        }
+      },
+      "tta": {
+        "top": "mldsa_parent",
+        "primitive_counts": {
+          "CARRY4": 176,
+          "DSP48E1": 4,
+          "FDRE": 1880,
+          "FDSE": 1,
+          "INV": 159,
+          "LUT1": 18,
+          "LUT2": 771,
+          "LUT3": 2872,
+          "LUT4": 1181,
+          "LUT5": 1381,
+          "LUT6": 656,
+          "MUXF7": 12,
+          "MUXF8": 6,
+          "RAM64M": 104,
+          "RAMB18E1": 10,
+          "RAMB36E1": 51,
+          "SRL16E": 70
+        },
+        "source_sha256_lf": {
+          "datapath.sv": "417cc2cf9e8400b2cd3f3531d29cfdd4b662aaa723c5d7838c22fbd506ac839d",
+          "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+          "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+          "mldsa_accel.sv": "322db471dc113efbac061cde7553140a23710993e68ebed8e2b5e1823026cdf5",
+          "parent.sv": "24fbbdcd56376e9e3fba458787b80397b4e316fde48a7e9a3b4ad88d508e6ff6",
+          "dedicated_table.svh": "57dd5f757b559bb857fb9efd12f2a66c3a6ee545d4cbd21544a5f83a587d8444",
+          "deferred_store.svh": "3a7d503d77b68463ab3b6a3fd0667eb1d8fdedbd532526eb59f4c1ab62cee2dd",
+          "inv256.svh": "86ba91a9931d177c2be20cf6b4001f0eb477dc7ac0c544932384b7d9195f0464"
+        }
+      }
+    }
+  }
+}

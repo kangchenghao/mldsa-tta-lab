@@ -68,8 +68,8 @@ def validate(events, jobs):
         raise ValueError(f"Missing {len(graph.keys() - available.keys())} workload commands")
 
 
-def load_events(jobs):
-    path = ROOT / "schedules" / f"jobs-{jobs}.txt"
+def load_events(jobs, path=None):
+    path = Path(path) if path is not None else ROOT / "schedules" / f"jobs-{jobs}.txt"
     result = []
     for number, line in enumerate(path.read_text().splitlines(), 1):
         line = line.partition("#")[0].strip()
@@ -88,12 +88,21 @@ def packets(events):
     return [(tick, list(group)) for tick, group in groupby(events, key=lambda event: event.tick)]
 
 
-def compile_tta(events):
+def serialize(events):
+    """Keep command order and wait for every engine to finish before the next issue."""
+    serial, tick = [], 0
+    for event in events:
+        serial.append(Event(tick, event.op, event.job, event.row, event.col))
+        tick += SERVICE[event.op]
+    return serial
+
+
+def compile_tta(events, *, stage_operands=True):
     """Encode the issue trace; reserve unused moves for the next packet's operands."""
     groups = packets(events)
     plans = [[(0, *e.descriptor()) for e in group] for _, group in groups]
-    for i in range(len(plans) - 1):
-        current, following = plans[i:i + 2]
+    staged_pairs = zip(plans, plans[1:]) if stage_operands else ()
+    for i, (current, following) in enumerate(staged_pairs):
         for j in range(min(4 - len(current), len(following))):
             register = (i + j) % 4
             _, destination, payload = following[j]
@@ -104,13 +113,25 @@ def compile_tta(events):
         final = i == len(groups) - 1
         gap = 0 if final else groups[i + 1][0] - tick - 1
         if not 0 <= gap < (1 << 16):
-            raise ValueError(f"Unencodable inter-packet spacing at {tick}")
+            raise ValueError(f"Issue edges {tick} and {groups[i+1][0]} are {gap+1:,} edges apart; "
+                             "the largest encodable spacing is 65,536 edges")
         word = (int(final) << 76) | (gap << 60)
         for slot, (source, dest, value) in enumerate(plans[i]):
             move = (source << 12) | (dest << 9) | value
             word |= move << (slot * 15)
         words.append(word)
     return words
+
+
+def program_image(events, jobs, *, stage_operands=True):
+    """Return the zero-padded 256-word image and number of words to load."""
+    base, limit = (0, 64) if jobs == 1 else (64, 256)
+    words = compile_tta(events, stage_operands=stage_operands)
+    if base + len(words) > limit:
+        raise ValueError(f"{jobs}-job schedule needs {len(words)} words; this entry holds {limit-base}")
+    image = [0]*256
+    image[base:base+len(words)] = words
+    return image, len(words)
 
 
 def fixed_fields(e):
@@ -120,6 +141,24 @@ def fixed_fields(e):
     if e.op == "mac":
         return [("m_job", e.job), ("m_row", e.row), ("m_col", e.col)]
     return [("s_job", e.job), ("s_row", e.row)]
+
+
+def fixed_table(events, jobs=1, *, phase=None):
+    """Generate hardwired issue cases for one entry, using the same validated events."""
+    if phase is not None and phase not in range(4):
+        raise ValueError("Four-launch phase must fit two bits")
+    bank = int(jobs == 4) if phase is None else phase
+    width = 19 if phase is None else 20
+    lines = []
+    for tick, group in packets(events):
+        selector = (bank << 18) | tick
+        mask = sum(1 << (e.descriptor()[0] - 1) for e in group)
+        fields = [f"mask=3'b{mask:03b};"]
+        fields.extend(f"{name}={value};" for e in group for name, value in fixed_fields(e))
+        if tick == events[-1].tick:
+            fields.append("last_bundle=1;")
+        lines.append(f"            {width}'d{selector}: begin {' '.join(fields)} end")
+    return lines
 
 
 def artifacts():
@@ -133,14 +172,7 @@ def artifacts():
         if base + len(words) > limit:
             raise ValueError(f"Program for {jobs} jobs exceeds its storage partition")
         rom[base:base + len(words)] = words
-        for tick, group in packets(events):
-            selector = (int(jobs == 4) << 18) | tick
-            mask = sum(1 << (e.descriptor()[0] - 1) for e in group)
-            fields = [f"mask=3'b{mask:03b};"]
-            fields.extend(f"{name}={value};" for e in group for name, value in fixed_fields(e))
-            if tick == events[-1].tick:
-                fields.append("last_bundle=1;")
-            fixed.append(f"            19'd{selector}: begin {' '.join(fields)} end")
+        fixed.extend(fixed_table(events, jobs))
     return {
         "vectors/programs.hex": "".join(f"{w:020x}\n" for w in rom),
         "rtl/dedicated_table.svh": "\n".join(fixed) + "\n",
