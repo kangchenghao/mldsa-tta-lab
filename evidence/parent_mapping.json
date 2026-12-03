@@ -1,0 +1,179 @@
+{
+  "tool": "Yosys 0.70",
+  "flow": "synth_xilinx -flatten -family xc7 -noiopad -noclkbuf -top mldsa_parent",
+  "scope": "Pre-placement XC7 primitive connectivity, clock checked at each reported register/memory. Delays require routed STA.",
+  "rtl_sha256_lf": {
+    "datapath.sv": "e5c968df4af62ca1fadce9479e40b9e29138366b396379f5f0bd2609393c289b",
+    "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+    "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+    "mldsa_accel.sv": "322db471dc113efbac061cde7553140a23710993e68ebed8e2b5e1823026cdf5",
+    "parent.sv": "24fbbdcd56376e9e3fba458787b80397b4e316fde48a7e9a3b4ad88d508e6ff6",
+    "dedicated_table.svh": "0026799c2191d0040bdf613bf78d174ee2d15dfbbe501b2594bd495feae63abf"
+  },
+  "systems": {
+    "dedicated": {
+      "load_addr": {
+        "verified_bits": 13,
+        "paths": [
+          {
+            "bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "path": "launch FF / core loader FF / matrix BRAM",
+            "destination_pins": [
+              "ADDRARDADDR"
+            ],
+            "destination_cells_per_bit": 6
+          }
+        ]
+      },
+      "cfg_addr": {
+        "unused_top_bits": 8
+      },
+      "out_read_addr": {
+        "verified_bits": 13,
+        "paths": [
+          {
+            "bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "path": "launch FF / result RAM read port",
+            "destination_pins": [
+              "ADDRBWRADDR"
+            ],
+            "destination_cells_per_bit": 9
+          },
+          {
+            "bits": [
+              11,
+              12
+            ],
+            "path": "launch FF / read bank selector FF / registered result data",
+            "destination_pins": [
+              "D"
+            ],
+            "destination_cells_per_bit": 23
+          }
+        ]
+      }
+    },
+    "tta": {
+      "load_addr": {
+        "verified_bits": 13,
+        "paths": [
+          {
+            "bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "path": "launch FF / core loader FF / matrix BRAM",
+            "destination_pins": [
+              "ADDRARDADDR"
+            ],
+            "destination_cells_per_bit": 6
+          }
+        ]
+      },
+      "cfg_addr": {
+        "verified_bits": 8,
+        "paths": [
+          {
+            "bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "path": "launch FF / program LUTRAM",
+            "destination_pins": [
+              "ADDRD"
+            ],
+            "destination_cells_per_bit": 104
+          },
+          {
+            "bits": [
+              6,
+              7
+            ],
+            "path": "launch FF / program LUTRAM",
+            "destination_pins": [
+              "WE"
+            ],
+            "destination_cells_per_bit": 104
+          }
+        ]
+      },
+      "out_read_addr": {
+        "verified_bits": 13,
+        "paths": [
+          {
+            "bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "path": "launch FF / result RAM read port",
+            "destination_pins": [
+              "ADDRBWRADDR"
+            ],
+            "destination_cells_per_bit": 9
+          },
+          {
+            "bits": [
+              11,
+              12
+            ],
+            "path": "launch FF / read bank selector FF / registered result data",
+            "destination_pins": [
+              "D"
+            ],
+            "destination_cells_per_bit": 23
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "scope": "Historical bare accelerator module (OOC); no registered parent included.",
+  "tool": "Vivado 2023.2",
+  "part": "xc7k325tffg676-2",
+  "requested_period_ns": 10,
+  "input_output_min_max_ns": [
+    0,
+    2
+  ],
+  "raw_return_zip_sha256": "b0a9116771ee43d9e61b2dcf081e8f640cdcd6f165cb0f950dc0c5515b1b769c",
+  "notes": [
+    "v1 TTA route used one thread after a multi-threaded stall.",
+    "Cycle/latency CSV was reconstructed by the operator after interruption. Timing and utilization here are taken from the routed reports.",
+    "Vendor logs and workstation identifiers omitted."
+  ],
+  "runs": [
+    {
+      "revision": "v1",
+      "controller": "dedicated",
+      "status": "NOT_MET",
+      "fully_routed": true,
+      "worst_setup_ns": -16.598,
+      "worst_hold_ns": -1.828,
+      "failing_hold_endpoints": 25975,
+      "internal_hold_ns": 0.161,
+      "load_address_hold_ns": -1.828,
+      "unconstrained_groups": 1,
+      "worst_hold_path": {
+        "source": "load_addr[0]",
+        "destination": "dp/matrix_reg_6144_6207_6_8/RAMA/WADR0"
+      },
+      "lut": 9777,
+      "registers": 320,
+      "bram_tiles": 50.5,
+      "dsps": 4,
+      "controller_lut": 729,
+      "controller_registers": 37,
+      "input_hashes": {
+        "summary.tsv": "9838be832b8daa19dcb1ae8505bc46e76461f75c3e836833f82d025464d07fd0",
+        "timing_summary.rpt": "94dcfd659435fc08ab9b9d31976928f67a7420190e2463838857272dc00aec27",
+        "utilization.rpt": "32ed74ac84ef7d9f5646727b4c5b16ae58025a594bcacf3cf97362266ed70baf",
+        "utilization_hierarchical.rpt": "5d44badd957b87b4fa0cdd4e08d2104955bce67cfd592f950e8b2044342da30f",
+        "interface.xdc": "39e61197489312b5d26b8012e14c19db9447cb6226e761885b976d117560667c",
+        "all_hold.rpt": "a1e943ae6e19ebd47632f70708fbedd26ba9f23c1684f36632a116c0c174c6df"
+      }
+    },
+    {
+      "revision": "v1",
+      "controller": "tta",
+      "status": "NOT_MET",
+      "fully_routed": true,
+      "worst_setup_ns": -15.806,
+      "worst_hold_ns": -1.666,
+      "failing_hold_endpoints": 28783,
+      "internal_hold_ns": 0.147,
+      "load_address_hold_ns": -1.666,
+      "unconstrained_groups": 1,
+      "worst_hold_path": {
+        "source": "load_addr[0]",
+        "destination": "dp/matrix_reg_7552_7615_6_8/RAMA/WADR0"
+      },
+      "lut": 9883,
+      "registers": 344,
+      "bram_tiles": 50.5,
+      "dsps": 4,
+      "controller_lut": 818,
+      "controller_registers": 62,
+      "input_hashes": {
+        "summary.tsv": "c909df1cfbb3a0edcc6ce14042226ad24590fc6b8bfa1a48390c199fe455422e",
+        "timing_summary.rpt": "cc711751db691e432f911d42ba0f3a4c36b98a807bd26b01e581ce98efec5d4f",
+        "utilization.rpt": "9247b13fa76d76163e9dd9badec5444290386a8dbd995909a32d328fceb9f779",
+        "utilization_hierarchical.rpt": "0c2833db7791ba4359899bf0c6ccc066161b8c27d73aaf60ea5e5ea5417520ee",
+        "interface.xdc": "39e61197489312b5d26b8012e14c19db9447cb6226e761885b976d117560667c",
+        "all_hold.rpt": "f658af25bf0254f07e3a16b0686561517938b9d71ba8be134588e3cbaff18929"
+      }
+    },
+    {
+      "revision": "v2",
+      "controller": "dedicated",
+      "status": "NOT_MET",
+      "fully_routed": true,
+      "worst_setup_ns": 1.24,
+      "worst_hold_ns": -1.479,
+      "failing_hold_endpoints": 135,
+      "internal_hold_ns": 0.135,
+      "load_address_hold_ns": -1.289,
+      "unconstrained_groups": 0,
+      "worst_hold_path": {
+        "source": "out_read_addr[8]",
+        "destination": "dp/output_words_reg_2/ADDRBWRADDR[10]"
+      },
+      "lut": 5068,
+      "registers": 563,
+      "bram_tiles": 57.5,
+      "dsps": 4,
+      "controller_lut": 956,
+      "controller_registers": 29,
+      "input_hashes": {
+        "summary.tsv": "8c25d6a80508b6b063edb30ec0ab88c1f2fec1920b31853eed8d2fc95cacdf6e",
+        "timing_summary.rpt": "a0de07021eb33e18ed1120a7224a7087d6c232106510c222d6751a5a57981664",
+        "utilization.rpt": "1e1fd86cc48748d38a501b11dd00e7b24326210b815520bfebf34b3107a96550",
+        "utilization_hierarchical.rpt": "0924f4518da3190ae0cf4990ec237b12016b913dc2f42ddae07a9058a9f9a5d6",
+        "interface.xdc": "39e61197489312b5d26b8012e14c19db9447cb6226e761885b976d117560667c",
+        "all_hold.rpt": "9a6af63da0704bcb8ec99805ca593b20fc9b1a0c440f541bf0ded363385ab2a1"
+      }
+    },
+    {
+      "revision": "v2",
+      "controller": "tta",
+      "status": "NOT_MET",
+      "fully_routed": true,
+      "worst_setup_ns": 1.016,
+      "worst_hold_ns": -1.311,
+      "failing_hold_endpoints": 2983,
+      "internal_hold_ns": 0.107,
+      "load_address_hold_ns": -0.864,
+      "unconstrained_groups": 0,
+      "worst_hold_path": {
+        "source": "cfg_addr[0]",
+        "destination": "programmable_side.ctl/control_store_reg_0_63_63_65/RAMA/WADR0"
+      },
+      "lut": 4921,
+      "registers": 596,
+      "bram_tiles": 57.5,
+      "dsps": 4,
+      "controller_lut": 820,
+      "controller_registers": 62,
+      "input_hashes": {
+        "summary.tsv": "efcf80ea3b60effef2f6c2d69c4d4de47687c378861dd34045097a81bfff23ae",
+        "timing_summary.rpt": "45a66e91e5e28e3cb3c8ff8dd9b446ff9c5b423db95dce934c5016f7b4af1a9d",
+        "utilization.rpt": "3f8f9a136c0a9269e99fc21ee6929e23754cbb689a210f5808f4d832159770ab",
+        "utilization_hierarchical.rpt": "d5107463fad123619ac48f17e26a783fb542d8e17c07f7c647e5ae8416a8a943",
+        "interface.xdc": "39e61197489312b5d26b8012e14c19db9447cb6226e761885b976d117560667c",
+        "all_hold.rpt": "93e6d0acd15656a1495b7249bc7286263e135b7917f7159afc98273f82b7b92b"
+      }
+    }
+  ]
+}

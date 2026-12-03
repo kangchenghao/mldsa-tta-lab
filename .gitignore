@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.vvp
+*.vcd
+*.fst
+*.log
+*.jou
+*.dcp
+*.bit
+.Xil/
+xsim.dir/
+/build/
+/runs/
+/return_reports/
