@@ -1,0 +1,190 @@
+{
+  "scope": "XC7 synthesis before placement; no clock constraint or routed timing. Unrestricted top-level ports; both fixed variants implement both table entries.",
+  "flow": "synth_xilinx -family xc7 -flatten -noiopad -noclkbuf -top <top>",
+  "tool": "Yosys 0.70",
+  "variants": {
+    "stock_absolute_control": {
+      "top": "dedicated",
+      "primitive_counts": {
+        "CARRY4": 5,
+        "FDRE": 21,
+        "INV": 1,
+        "LUT2": 90,
+        "LUT3": 74,
+        "LUT4": 166,
+        "LUT5": 134,
+        "LUT6": 94
+      },
+      "source_sha256_lf": {
+        "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+        "dedicated_table.svh": "31bb307b3f3e439ba810e4fe77a0f896de4fe8275ef03abe3bb9e23639743e24"
+      }
+    },
+    "stock_absolute_parent": {
+      "top": "mldsa_parent",
+      "primitive_counts": {
+        "CARRY4": 157,
+        "DSP48E1": 4,
+        "FDRE": 1686,
+        "FDSE": 12,
+        "INV": 135,
+        "LUT1": 104,
+        "LUT2": 728,
+        "LUT3": 2000,
+        "LUT4": 1759,
+        "LUT5": 2790,
+        "LUT6": 1438,
+        "MUXF7": 1428,
+        "MUXF8": 440,
+        "RAMB18E1": 10,
+        "RAMB36E1": 51,
+        "SRL16E": 70
+      },
+      "source_sha256_lf": {
+        "datapath.sv": "e5c968df4af62ca1fadce9479e40b9e29138366b396379f5f0bd2609393c289b",
+        "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+        "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+        "mldsa_accel.sv": "322db471dc113efbac061cde7553140a23710993e68ebed8e2b5e1823026cdf5",
+        "parent.sv": "24fbbdcd56376e9e3fba458787b80397b4e316fde48a7e9a3b4ad88d508e6ff6",
+        "dedicated_table.svh": "31bb307b3f3e439ba810e4fe77a0f896de4fe8275ef03abe3bb9e23639743e24"
+      }
+    },
+    "stock_sequence_control": {
+      "top": "dedicated",
+      "primitive_counts": {
+        "CARRY4": 5,
+        "FDRE": 22,
+        "INV": 11,
+        "LUT2": 66,
+        "LUT3": 27,
+        "LUT4": 81,
+        "LUT5": 123,
+        "LUT6": 58
+      },
+      "source_sha256_lf": {
+        "dedicated.sv": "060fd34432ab3ca9e4bd2ef8366ae005d885be6dc981cdf549a1e5ed9b0b5895",
+        "sequence_table.svh": "44860d510ab5ef93dfe568ac9e2d7a3d85126c7d5e47d0b61cb879cc3193430e"
+      }
+    },
+    "stock_sequence_parent": {
+      "top": "mldsa_parent",
+      "primitive_counts": {
+        "CARRY4": 161,
+        "DSP48E1": 4,
+        "FDRE": 1687,
+        "FDSE": 12,
+        "INV": 145,
+        "LUT1": 100,
+        "LUT2": 710,
+        "LUT3": 1973,
+        "LUT4": 1608,
+        "LUT5": 2807,
+        "LUT6": 1406,
+        "MUXF7": 1431,
+        "MUXF8": 440,
+        "RAMB18E1": 10,
+        "RAMB36E1": 51,
+        "SRL16E": 70
+      },
+      "source_sha256_lf": {
+        "datapath.sv": "e5c968df4af62ca1fadce9479e40b9e29138366b396379f5f0bd2609393c289b",
+        "dedicated.sv": "060fd34432ab3ca9e4bd2ef8366ae005d885be6dc981cdf549a1e5ed9b0b5895",
+        "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+        "mldsa_accel.sv": "322db471dc113efbac061cde7553140a23710993e68ebed8e2b5e1823026cdf5",
+        "parent.sv": "24fbbdcd56376e9e3fba458787b80397b4e316fde48a7e9a3b4ad88d508e6ff6",
+        "sequence_table.svh": "44860d510ab5ef93dfe568ac9e2d7a3d85126c7d5e47d0b61cb879cc3193430e"
+      }
+    },
+    "packed_absolute_control": {
+      "top": "dedicated",
+      "primitive_counts": {
+        "CARRY4": 5,
+        "FDRE": 21,
+        "INV": 1,
+        "LUT2": 97,
+        "LUT3": 82,
+        "LUT4": 140,
+        "LUT5": 90,
+        "LUT6": 67
+      },
+      "source_sha256_lf": {
+        "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+        "dedicated_table.svh": "8669e38a77661c367bff55642eb124f2211672d9218f7a874b5d43f6e19598d2"
+      }
+    },
+    "packed_absolute_parent": {
+      "top": "mldsa_parent",
+      "primitive_counts": {
+        "CARRY4": 157,
+        "DSP48E1": 4,
+        "FDRE": 1686,
+        "FDSE": 12,
+        "INV": 135,
+        "LUT2": 714,
+        "LUT3": 3052,
+        "LUT4": 1243,
+        "LUT5": 1374,
+        "LUT6": 598,
+        "RAMB18E1": 10,
+        "RAMB36E1": 51,
+        "SRL16E": 70
+      },
+      "source_sha256_lf": {
+        "datapath.sv": "e5c968df4af62ca1fadce9479e40b9e29138366b396379f5f0bd2609393c289b",
+        "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+        "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+        "mldsa_accel.sv": "322db471dc113efbac061cde7553140a23710993e68ebed8e2b5e1823026cdf5",
+        "parent.sv": "24fbbdcd56376e9e3fba458787b80397b4e316fde48a7e9a3b4ad88d508e6ff6",
+        "dedicated_table.svh": "8669e38a77661c367bff55642eb124f2211672d9218f7a874b5d43f6e19598d2"
+      }
+    },
+    "packed_sequence_control": {
+      "top": "dedicated",
+      "primitive_counts": {
+        "CARRY4": 5,
+        "FDRE": 21,
+        "INV": 11,
+        "LUT2": 36,
+        "LUT3": 16,
+        "LUT4": 47,
+        "LUT5": 80,
+        "LUT6": 52,
+        "MUXF7": 5,
+        "MUXF8": 1
+      },
+      "source_sha256_lf": {
+        "dedicated.sv": "060fd34432ab3ca9e4bd2ef8366ae005d885be6dc981cdf549a1e5ed9b0b5895",
+        "sequence_table.svh": "1b2c98fcbcd221cb2f3fcbea90db2612802eebde411bc34a6c03c2c6fa523d84"
+      }
+    },
+    "packed_sequence_parent": {
+      "top": "mldsa_parent",
+      "primitive_counts": {
+        "CARRY4": 160,
+        "DSP48E1": 4,
+        "FDRE": 1686,
+        "FDSE": 12,
+        "INV": 145,
+        "LUT1": 104,
+        "LUT2": 711,
+        "LUT3": 1959,
+        "LUT4": 1640,
+        "LUT5": 2724,
+        "LUT6": 1400,
+        "MUXF7": 1429,
+        "MUXF8": 440,
+        "RAMB18E1": 10,
+        "RAMB36E1": 51,
+        "SRL16E": 70
+      },
+      "source_sha256_lf": {
+        "datapath.sv": "e5c968df4af62ca1fadce9479e40b9e29138366b396379f5f0bd2609393c289b",
+        "dedicated.sv": "060fd34432ab3ca9e4bd2ef8366ae005d885be6dc981cdf549a1e5ed9b0b5895",
+        "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d",
+        "mldsa_accel.sv": "322db471dc113efbac061cde7553140a23710993e68ebed8e2b5e1823026cdf5",
+        "parent.sv": "24fbbdcd56376e9e3fba458787b80397b4e316fde48a7e9a3b4ad88d508e6ff6",
+        "sequence_table.svh": "1b2c98fcbcd221cb2f3fcbea90db2612802eebde411bc34a6c03c2c6fa523d84"
+      }
+    }
+  }
+}

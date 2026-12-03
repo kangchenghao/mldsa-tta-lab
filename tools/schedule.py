@@ -88,6 +88,15 @@ def packets(events):
     return [(tick, list(group)) for tick, group in groupby(events, key=lambda event: event.tick)]
 
 
+def serialize(events):
+    """Keep command order and wait for every engine to finish before the next issue."""
+    serial, tick = [], 0
+    for event in events:
+        serial.append(Event(tick, event.op, event.job, event.row, event.col))
+        tick += SERVICE[event.op]
+    return serial
+
+
 def compile_tta(events, *, stage_operands=True):
     """Encode the issue trace; reserve unused moves for the next packet's operands."""
     groups = packets(events)

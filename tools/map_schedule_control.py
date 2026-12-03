@@ -16,10 +16,10 @@ from schedule import ROOT, fixed_table, load_events
 FLAGS = "-family xc7 -flatten -noiopad -noclkbuf"
 
 
-def execute_mapping(yosys, work, top, read_script, inputs, *, timeout=600):
+def execute_mapping(yosys, work, top, read_script, inputs, *, timeout=600, flags=FLAGS):
     """Map staged sources in work with identical XC7 options and collect actual cell types."""
     script = (f"{read_script.rstrip()}\nhierarchy -check -top {top}\n"
-              f"synth_xilinx {FLAGS} -top {top}\ncheck -assert\nwrite_json map.json\n")
+              f"synth_xilinx {flags} -top {top}\ncheck -assert\nwrite_json map.json\n")
     (work / "map.ys").write_bytes(script.encode("ascii"))
     run = subprocess.run([yosys, "-Q", "-T", "-s", "map.ys"], cwd=work, stdout=subprocess.PIPE,
                          stderr=subprocess.STDOUT, text=True, errors="replace", timeout=timeout)

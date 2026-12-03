@@ -1,0 +1,92 @@
+{
+  "scope": "After synchronous reset, compare all binary control pins including idle/stalled descriptors. The registered-parent runs check arithmetic and timing.",
+  "experiments": {
+    "stock": {
+      "control": {
+        "pin_comparisons": 209114,
+        "clock_edges": 69450,
+        "packets_accepted": 208,
+        "stalled_edges": 882
+      },
+      "sequence_table_sha256": "44860d510ab5ef93dfe568ac9e2d7a3d85126c7d5e47d0b61cb879cc3193430e",
+      "parent_pair_runs": [
+        {
+          "jobs": 1,
+          "seed": 0,
+          "compute": 14178,
+          "cold_readback": 24934,
+          "words": 1536
+        },
+        {
+          "jobs": 1,
+          "seed": 1,
+          "compute": 14178,
+          "cold_readback": 24934,
+          "words": 1536
+        },
+        {
+          "jobs": 4,
+          "seed": 0,
+          "compute": 54885,
+          "cold_readback": 74089,
+          "words": 6144
+        },
+        {
+          "jobs": 4,
+          "seed": 1,
+          "compute": 54885,
+          "cold_readback": 74089,
+          "words": 6144
+        }
+      ]
+    },
+    "packed": {
+      "control": {
+        "pin_comparisons": 208458,
+        "clock_edges": 69326,
+        "packets_accepted": 157,
+        "stalled_edges": 758
+      },
+      "sequence_table_sha256": "1b2c98fcbcd221cb2f3fcbea90db2612802eebde411bc34a6c03c2c6fa523d84",
+      "parent_pair_runs": [
+        {
+          "jobs": 1,
+          "seed": 0,
+          "compute": 14178,
+          "cold_readback": 24934,
+          "words": 1536
+        },
+        {
+          "jobs": 1,
+          "seed": 1,
+          "compute": 14178,
+          "cold_readback": 24934,
+          "words": 1536
+        },
+        {
+          "jobs": 4,
+          "seed": 0,
+          "compute": 54885,
+          "cold_readback": 74089,
+          "words": 6144
+        },
+        {
+          "jobs": 4,
+          "seed": 1,
+          "compute": 54885,
+          "cold_readback": 74089,
+          "words": 6144
+        }
+      ]
+    },
+    "protocol_boundary": {
+      "control": {
+        "pin_comparisons": 196724,
+        "clock_edges": 65576,
+        "packets_accepted": 4,
+        "stalled_edges": 18
+      },
+      "sequence_table_sha256": "f2e830a07e949ebdb9cedd4b92cac9a2e6f6afdf0272bd0acc0e2e709ed6e3af"
+    }
+  }
+}

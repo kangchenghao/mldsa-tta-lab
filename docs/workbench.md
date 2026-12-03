@@ -29,3 +29,5 @@ Both controllers now finish in **14,186** compute cycles. Try `13919` instead an
 Open `build/workbench/index.html` to compare two measured timelines on the same clock axis. Select a different job or row, hover over a command to see its physical addresses and inclusive edges, or inspect the accessible event table. The adjacent CSV and JSON contain the exact intervals and counters. The viewer runs offline.
 
 Use `--jobs 4` for four products, `--seed 1` for the other independent matrix fixture and `--out DIRECTORY` for a separate report. The TTA simulator compiles once per comparison. Each changed hardwired control table compiles in a temporary directory. All cases use the same parent RTL and arithmetic hardware. [Scheduling format](schedules.md) · [Parent protocol and clock boundaries](parent.md)
+
+Use `--compare serial` to compare the shipped schedule with engines running one at a time. Use `--compare packed` to inspect the retimed schedule with fewer program words. Both use the same viewer and verify the complete experiment on TTA and fixed control. [Packed schedules](packing.md)

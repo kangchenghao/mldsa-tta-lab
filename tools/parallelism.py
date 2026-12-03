@@ -14,11 +14,8 @@ from verify import compile_core, run_core
 
 def run_experiment(work, seed):
     image = compile_core(work, True)
-    plan = sorted(schedule.load_events(1), key=lambda event: event.tick)
-    serial, tick = [], 0
-    for event in plan:
-        serial.append(schedule.Event(tick, event.op, event.job, event.row, event.col))
-        tick += schedule.SERVICE[event.op]
+    plan = schedule.load_events(1)
+    serial = schedule.serialize(plan)
     packets = schedule.compile_tta(serial)
     if len(packets) != 47:
         raise ValueError("Expected one packet for each of the 47 engine commands")

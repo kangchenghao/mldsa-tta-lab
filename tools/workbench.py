@@ -9,6 +9,7 @@ import shutil
 from tempfile import TemporaryDirectory
 
 import schedule
+from optimize_schedule import compact
 from verify import ROOT, RTL, TESTS, VECTORS, execute, executable
 from verify_parent import FIELDS, PASS
 
@@ -159,8 +160,11 @@ def main():
     parser.add_argument("--seed", type=int, choices=(0, 1), default=0)
     parser.add_argument("--priority-row", type=int, choices=range(6), default=5,
                         help="logical row to prioritize in every job (default: 5)")
-    parser.add_argument("--schedule", type=Path,
-                        help="compare this edited issue schedule against the shipped one")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--schedule", type=Path,
+                      help="compare this edited issue schedule against the shipped one")
+    mode.add_argument("--compare", choices=("priority", "packed", "serial"), default="priority",
+                      help="built-in schedule to compare against the shipped one (default: priority)")
     parser.add_argument("--out", type=Path, default=ROOT / "build" / "workbench",
                         help="output directory for the timeline, CSV and JSON")
     args = parser.parse_args()
@@ -168,6 +172,10 @@ def main():
     try:
         if args.schedule:
             label, custom = "edited", schedule.load_events(args.jobs, args.schedule)
+        elif args.compare == "packed":
+            label, custom = "packed", compact(stock, args.jobs)
+        elif args.compare == "serial":
+            label, custom = "serial", schedule.serialize(stock)
         else:
             label, custom = "priority", priority_schedule(stock, args.priority_row)
         schedule.program_image(custom, args.jobs)
@@ -175,8 +183,8 @@ def main():
         parser.exit(2, f"Schedule: {exc}\n")
     with TemporaryDirectory(prefix="mldsa workbench ") as work:
         result = measure(work, {"stock": stock, label: custom}, args.jobs, args.seed,
-                         host_first_row=None if args.schedule else args.priority_row)
-    if not args.schedule:
+                         host_first_row=args.priority_row if label == "priority" else None)
+    if label == "priority":
         a, b = result[label]["dedicated"], result["host_remap"]["dedicated"]
         if a["row_ready_cycles"] != b["row_ready_cycles"] or a["cold_readback_cycles"] != b["cold_readback_cycles"]:
             raise ValueError("Host layout and the prioritized hardwired table disagree")

@@ -1,0 +1,52 @@
+{
+  "scope": "Unbounded sequential equivalence of the 23 output pins of the two hardwired controllers after one synchronous reset, for arbitrary binary start, batch4, ready and reset. Each table pair proved independently.",
+  "tool": "Yosys 0.70",
+  "variants": {
+    "stock": {
+      "proved": [
+        "reset_establishes_relation",
+        "relation_preserved_by_one_edge",
+        "related_states_have_equal_output_pins"
+      ],
+      "miter_sha256": "d142075aa2d60b2f04f49fb5598c1620de3e907de745a0230190109a82021af8",
+      "inputs_sha256_lf": {
+        "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+        "dedicated_sequence.sv": "060fd34432ab3ca9e4bd2ef8366ae005d885be6dc981cdf549a1e5ed9b0b5895",
+        "dedicated_table.svh": "31bb307b3f3e439ba810e4fe77a0f896de4fe8275ef03abe3bb9e23639743e24",
+        "sequence_table.svh": "44860d510ab5ef93dfe568ac9e2d7a3d85126c7d5e47d0b61cb879cc3193430e"
+      }
+    },
+    "packed": {
+      "proved": [
+        "reset_establishes_relation",
+        "relation_preserved_by_one_edge",
+        "related_states_have_equal_output_pins"
+      ],
+      "miter_sha256": "ec40e4317ed4e661806d2d72d90a77e84c5a3fe5571135db8117e0e27bbdb0ea",
+      "inputs_sha256_lf": {
+        "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+        "dedicated_sequence.sv": "060fd34432ab3ca9e4bd2ef8366ae005d885be6dc981cdf549a1e5ed9b0b5895",
+        "dedicated_table.svh": "8669e38a77661c367bff55642eb124f2211672d9218f7a874b5d43f6e19598d2",
+        "sequence_table.svh": "1b2c98fcbcd221cb2f3fcbea90db2612802eebde411bc34a6c03c2c6fa523d84"
+      }
+    },
+    "protocol_boundary": {
+      "proved": [
+        "reset_establishes_relation",
+        "relation_preserved_by_one_edge",
+        "related_states_have_equal_output_pins"
+      ],
+      "miter_sha256": "aa56c2fa16aa51d25d3d8ab37e6ec2e38f8d2c6cac3c67acd3ce98a02d49f834",
+      "inputs_sha256_lf": {
+        "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+        "dedicated_sequence.sv": "060fd34432ab3ca9e4bd2ef8366ae005d885be6dc981cdf549a1e5ed9b0b5895",
+        "dedicated_table.svh": "ae3722a8691e9e64b538144b32432ac3d845754f88d007ece91330a4864e800a",
+        "sequence_table.svh": "f2e830a07e949ebdb9cedd4b92cac9a2e6f6afdf0272bd0acc0e2e709ed6e3af"
+      }
+    }
+  },
+  "negative_control": {
+    "injected_fault": "extra gap edge after an accepted packet in a temporary copy",
+    "result": "counterexample to one-step preservation"
+  }
+}

@@ -27,6 +27,7 @@ Open `build/workbench/index.html` to explore the three engines on a shared clock
 | [Pack the program](docs/packing.md) | Four jobs need 123 program words instead of 166 at the same minimum compute latency. Serial configuration saves 43 host cycles. |
 | [Switch matrix shapes live](docs/shape-switch.md) | A 4 × 4 request takes 12,409 warm cycles through readback on both shape-aware controllers, versus 13,763 on a padded fixed 6 × 5 engine. |
 | [Keep data resident](docs/residency.md) | Reusing loaded operands, overlapping configuration and reading results as they arrive brings both controllers to 77,468 host cycles for four requests. |
+| [Strengthen the fixed control](docs/fixed-sequence.md) | A fixed table indexed by event rather than absolute time preserves the output pins and their timing. Which version maps to fewer logic LUTs depends on the schedule and synthesis boundary. |
 
 The recurring benefit of TTA is changing the schedule of an already-built accelerator while keeping the same compute fabric. The strongest fixed baselines receive each known schedule and share its throughput. Hardware that only has to support one known workload can use a smaller controller.
 
