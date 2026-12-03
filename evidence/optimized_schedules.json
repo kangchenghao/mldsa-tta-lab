@@ -1,0 +1,96 @@
+{
+  "scope": "Registered-parent RTL. Inclusive edges, consecutive one-word operand and TTA configuration loads followed by full address-ordered readback.",
+  "matrix_seed_indices": [
+    0,
+    1
+  ],
+  "controllers": [
+    "tta",
+    "dedicated"
+  ],
+  "verified_coefficients_per_case": {
+    "1": 1536,
+    "4": 6144
+  },
+  "changed_row_fields": [
+    "job",
+    "row",
+    "edge_delta_from_stock_excluding_configuration"
+  ],
+  "cases": 24,
+  "results": {
+    "1": {
+      "stock": {
+        "core_cycles": 14178,
+        "tta_config_words": 42,
+        "tta_cold_readback_cycles": 24976,
+        "dedicated_cold_readback_cycles": 24934,
+        "changed_row_edges": []
+      },
+      "fixed_writes": {
+        "core_cycles": 14178,
+        "tta_config_words": 35,
+        "tta_cold_readback_cycles": 24969,
+        "dedicated_cold_readback_cycles": 24934,
+        "changed_row_edges": []
+      },
+      "packed": {
+        "core_cycles": 14178,
+        "tta_config_words": 34,
+        "tta_cold_readback_cycles": 24968,
+        "dedicated_cold_readback_cycles": 24934,
+        "changed_row_edges": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    "4": {
+      "stock": {
+        "core_cycles": 54885,
+        "tta_config_words": 166,
+        "tta_cold_readback_cycles": 74255,
+        "dedicated_cold_readback_cycles": 74089,
+        "changed_row_edges": []
+      },
+      "fixed_writes": {
+        "core_cycles": 54885,
+        "tta_config_words": 127,
+        "tta_cold_readback_cycles": 74216,
+        "dedicated_cold_readback_cycles": 74089,
+        "changed_row_edges": []
+      },
+      "packed": {
+        "core_cycles": 54885,
+        "tta_config_words": 123,
+        "tta_cold_readback_cycles": 74212,
+        "dedicated_cold_readback_cycles": 74089,
+        "changed_row_edges": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            5,
+            1
+          ],
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            5,
+            1
+          ]
+        ]
+      }
+    }
+  }
+}

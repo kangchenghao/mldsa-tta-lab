@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ML-DSA schedule workbench</title>
+<style>
+:root{color-scheme:light dark;--bg:#faf9f6;--fg:#1e2934;--muted:#516271;--line:#cbd2d3;--ntt:#186f77;--mac:#ae550f;--store:#565cad}
+@media(prefers-color-scheme:dark){:root{--bg:#151a1f;--fg:#e0e6e9;--muted:#acb7bb;--line:#49545e;--ntt:#53b9b8;--mac:#f3a86b;--store:#a8a2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.48 "Segoe UI",Arial,sans-serif}
+main{max-width:1060px;padding:36px 24px 64px;margin:auto}h1{font-size:clamp(30px,6vw,54px);letter-spacing:-.055em;margin:0}h2{margin:34px 0 8px;font-size:24px}
+p{margin:6px 0 18px;color:var(--muted)}label{display:inline-grid;gap:3px;margin:4px 14px 8px 0;color:var(--muted);font-size:14px}
+select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}
+th,td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--muted)}
+.lane{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:12px;margin:9px 0}.track{height:27px;position:relative;background:repeating-linear-gradient(90deg,var(--line),var(--line) 1px,transparent 1px,transparent 10%);border-block-end:1px solid var(--line)}
+.bar{display:block;position:absolute;top:2px;height:21px;border-inline-end:1px solid var(--bg);min-width:1px;background:var(--c)}
+.dim{opacity:.18}.axis{margin-left:102px;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+details{margin-top:18px}summary{cursor:pointer}a{color:var(--ntt)}footer{margin-top:32px}
+@media(max-width:580px){main{padding:20px 12px}.lane{grid-template-columns:62px 1fr;gap:4px}.axis{margin-left:66px}th,td{padding:6px 4px}}
+</style>
+<main>
+<h1>ML-DSA schedule workbench</h1>
+<p id="setup"></p>
+<label>Job<select id="job"></select></label><label>Logical row<select id="row"></select></label>
+<div class="scroll"><table><thead><tr><th>Schedule / controller</th><th>Core cycles</th><th>Row ready</th><th>Full readback</th><th>Config words</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p>Row ready counts from the first host load through the 256th visible coefficient of the selected row. Full readback ends on the final synchronous RAM response. Both use the cold, sequential host protocol.</p>
+<h2>Engine timeline</h2>
+<label>Compare<select id="left"></select></label><label>with<select id="right"></select></label>
+<p>Bars span actual issue through completion on a shared clock axis. The selected job’s five forward transforms and work for its selected logical row are highlighted. Hover over a bar or expand the event table for precise edges.</p>
+<div id="plots"></div>
+<details><summary>Inspect highlighted commands</summary><div class="scroll"><table><thead><tr><th>Schedule / controller</th><th>Operation</th><th>Job</th><th>Physical row</th><th>Column</th><th>Issue</th><th>Complete</th></tr></thead><tbody id="events"></tbody></table></div></details>
+<footer><a href="intervals.csv">All measured intervals (CSV)</a> · <a href="measurements.json">All counters (JSON)</a></footer>
+</main>
+<script>
+"use strict";
+const data=/*MEASUREMENTS*/null;
+const el=id=>document.getElementById(id), fmt=n=>n.toLocaleString("en-US");
+const config=[];
+for(const [plan,sides] of Object.entries(data.plans)) for(const [side,run] of Object.entries(sides)) config.push({name:plan+" / "+side,plan,side,run});
+function option(sel,text,val){sel.add(new Option(text,val))}
+for(let i=0;i<data.jobs;i++) option(el("job"),String(i),i);
+for(let i=0;i<6;i++) option(el("row"),String(i),i);
+el("row").value=data.focus;
+config.forEach((x,i)=>{option(el("left"),x.name,i);option(el("right"),x.name,i)});
+el("right").value=Math.max(0,config.findIndex(x=>x.plan!=="stock"&&x.side==="tta"));
+el("setup").textContent=fmt(1536*data.jobs)+" golden coefficients checked per run · matrix fixture "+data.seed+" · registered-parent RTL simulation.";
+function tableRow(t,values){const tr=t.insertRow();for(const v of values) tr.insertCell().textContent=v}
+function tag(name,text,cls){const e=document.createElement(name);e.textContent=text;if(cls)e.className=cls;return e}
+function draw(){
+  const job=Number(el("job").value),row=Number(el("row").value);
+  el("summary").replaceChildren();el("events").replaceChildren();el("plots").replaceChildren();
+  for(const x of config){const r=x.run;tableRow(el("summary"),[x.name,fmt(r.core_cycles),fmt(r.row_ready_cycles[job][row]),fmt(r.cold_readback_cycles),r.program_words])}
+  const selected=[...new Set([el("left").value,el("right").value])].map(i=>config[i]);
+  const duration=Math.max(...selected.map(x=>x.run.core_cycles));
+  for(const x of selected){
+    el("plots").append(tag("h3",x.name));
+    for(const [label,ops,color] of [["NTT",["fwd","inv"],"--ntt"],["MAC",["mac"],"--mac"],["Store",["store"],"--store"]]){
+      const lane=tag("div","","lane"),track=tag("div","","track");lane.append(tag("span",label),track);
+      for(const [a,b,op,j,r,c] of x.run.intervals){
+        if(!ops.includes(op))continue;
+        const logical=x.plan==="host_remap"?(r===0?data.focus:r===data.focus?0:r):r;
+        const focused=j===job&&(logical<0||logical===row);
+        const bar=tag("span","",focused?"bar":"bar dim");bar.style.left=(100*a/duration)+"%";bar.style.width=(100*(b-a+1)/duration)+"%";bar.style.setProperty("--c","var("+color+")");
+        bar.title=op+" · job "+j+(r>=0?" · physical row "+r:"")+(c>=0?" · column "+c:"")+" · edges "+fmt(a)+"–"+fmt(b);
+        track.append(bar);if(focused)tableRow(el("events"),[x.name,op,j,r<0?"—":r,c<0?"—":c,fmt(a),fmt(b)]);
+      }el("plots").append(lane);
+    }
+    const axis=tag("div","","axis");for(const fraction of [0,.25,.5,.75,1])axis.append(tag("span",fmt(Math.round((duration-1)*fraction))));el("plots").append(axis);
+  }
+}
+for(const id of ["job","row","left","right"])el(id).addEventListener("change",draw);
+draw();
+</script>
+</html>

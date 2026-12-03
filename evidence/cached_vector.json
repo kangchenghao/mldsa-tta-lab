@@ -1,0 +1,417 @@
+{
+  "schema": 1,
+  "requests": [
+    {
+      "matrix_seed": 0,
+      "input_vector": 0
+    },
+    {
+      "matrix_seed": 1,
+      "input_vector": 0
+    },
+    {
+      "matrix_seed": 0,
+      "input_vector": 1
+    },
+    {
+      "matrix_seed": 1,
+      "input_vector": 1
+    }
+  ],
+  "program_words": {
+    "full": 42,
+    "transformed_vector": 42
+  },
+  "cached_compute_lower_bound_cycles": 9758,
+  "cases": [
+    {
+      "controller": "dedicated",
+      "policy": "always_transform",
+      "sequence_cycles": 92828,
+      "requests": [
+        {
+          "request": 0,
+          "matrix_words": 7680,
+          "input_words": 1280,
+          "twiddle_words": 256,
+          "config_words": 0,
+          "simultaneous_load_config_edges": 0,
+          "core_cycles": 14178,
+          "first_read_response": 16334,
+          "final_stream_word": 23396,
+          "final_read_response": 23399,
+          "verified_words": 1536,
+          "forward_transforms": 5,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        },
+        {
+          "request": 1,
+          "matrix_words": 7680,
+          "input_words": 1280,
+          "twiddle_words": 0,
+          "config_words": 0,
+          "simultaneous_load_config_edges": 0,
+          "core_cycles": 14178,
+          "first_read_response": 16078,
+          "final_stream_word": 23140,
+          "final_read_response": 23143,
+          "verified_words": 1536,
+          "forward_transforms": 5,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        },
+        {
+          "request": 2,
+          "matrix_words": 7680,
+          "input_words": 1280,
+          "twiddle_words": 0,
+          "config_words": 0,
+          "simultaneous_load_config_edges": 0,
+          "core_cycles": 14178,
+          "first_read_response": 16078,
+          "final_stream_word": 23140,
+          "final_read_response": 23143,
+          "verified_words": 1536,
+          "forward_transforms": 5,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        },
+        {
+          "request": 3,
+          "matrix_words": 7680,
+          "input_words": 1280,
+          "twiddle_words": 0,
+          "config_words": 0,
+          "simultaneous_load_config_edges": 0,
+          "core_cycles": 14178,
+          "first_read_response": 16078,
+          "final_stream_word": 23140,
+          "final_read_response": 23143,
+          "verified_words": 1536,
+          "forward_transforms": 5,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        }
+      ]
+    },
+    {
+      "controller": "dedicated",
+      "policy": "reuse_unchanged_vector",
+      "sequence_cycles": 81428,
+      "requests": [
+        {
+          "request": 0,
+          "matrix_words": 7680,
+          "input_words": 1280,
+          "twiddle_words": 256,
+          "config_words": 0,
+          "simultaneous_load_config_edges": 0,
+          "core_cycles": 14178,
+          "first_read_response": 16334,
+          "final_stream_word": 23396,
+          "final_read_response": 23399,
+          "verified_words": 1536,
+          "forward_transforms": 5,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        },
+        {
+          "request": 1,
+          "matrix_words": 7680,
+          "input_words": 0,
+          "twiddle_words": 0,
+          "config_words": 0,
+          "simultaneous_load_config_edges": 0,
+          "core_cycles": 9758,
+          "first_read_response": 10378,
+          "final_stream_word": 17440,
+          "final_read_response": 17443,
+          "verified_words": 1536,
+          "forward_transforms": 0,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        },
+        {
+          "request": 2,
+          "matrix_words": 7680,
+          "input_words": 1280,
+          "twiddle_words": 0,
+          "config_words": 0,
+          "simultaneous_load_config_edges": 0,
+          "core_cycles": 14178,
+          "first_read_response": 16078,
+          "final_stream_word": 23140,
+          "final_read_response": 23143,
+          "verified_words": 1536,
+          "forward_transforms": 5,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        },
+        {
+          "request": 3,
+          "matrix_words": 7680,
+          "input_words": 0,
+          "twiddle_words": 0,
+          "config_words": 0,
+          "simultaneous_load_config_edges": 0,
+          "core_cycles": 9758,
+          "first_read_response": 10378,
+          "final_stream_word": 17440,
+          "final_read_response": 17443,
+          "verified_words": 1536,
+          "forward_transforms": 0,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        }
+      ]
+    },
+    {
+      "controller": "tta",
+      "policy": "always_transform",
+      "sequence_cycles": 92828,
+      "requests": [
+        {
+          "request": 0,
+          "matrix_words": 7680,
+          "input_words": 1280,
+          "twiddle_words": 256,
+          "config_words": 42,
+          "simultaneous_load_config_edges": 42,
+          "core_cycles": 14178,
+          "first_read_response": 16334,
+          "final_stream_word": 23396,
+          "final_read_response": 23399,
+          "verified_words": 1536,
+          "forward_transforms": 5,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        },
+        {
+          "request": 1,
+          "matrix_words": 7680,
+          "input_words": 1280,
+          "twiddle_words": 0,
+          "config_words": 0,
+          "simultaneous_load_config_edges": 0,
+          "core_cycles": 14178,
+          "first_read_response": 16078,
+          "final_stream_word": 23140,
+          "final_read_response": 23143,
+          "verified_words": 1536,
+          "forward_transforms": 5,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        },
+        {
+          "request": 2,
+          "matrix_words": 7680,
+          "input_words": 1280,
+          "twiddle_words": 0,
+          "config_words": 0,
+          "simultaneous_load_config_edges": 0,
+          "core_cycles": 14178,
+          "first_read_response": 16078,
+          "final_stream_word": 23140,
+          "final_read_response": 23143,
+          "verified_words": 1536,
+          "forward_transforms": 5,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        },
+        {
+          "request": 3,
+          "matrix_words": 7680,
+          "input_words": 1280,
+          "twiddle_words": 0,
+          "config_words": 0,
+          "simultaneous_load_config_edges": 0,
+          "core_cycles": 14178,
+          "first_read_response": 16078,
+          "final_stream_word": 23140,
+          "final_read_response": 23143,
+          "verified_words": 1536,
+          "forward_transforms": 5,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        }
+      ]
+    },
+    {
+      "controller": "tta",
+      "policy": "reuse_unchanged_vector",
+      "sequence_cycles": 81428,
+      "requests": [
+        {
+          "request": 0,
+          "matrix_words": 7680,
+          "input_words": 1280,
+          "twiddle_words": 256,
+          "config_words": 42,
+          "simultaneous_load_config_edges": 42,
+          "core_cycles": 14178,
+          "first_read_response": 16334,
+          "final_stream_word": 23396,
+          "final_read_response": 23399,
+          "verified_words": 1536,
+          "forward_transforms": 5,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        },
+        {
+          "request": 1,
+          "matrix_words": 7680,
+          "input_words": 0,
+          "twiddle_words": 0,
+          "config_words": 42,
+          "simultaneous_load_config_edges": 42,
+          "core_cycles": 9758,
+          "first_read_response": 10378,
+          "final_stream_word": 17440,
+          "final_read_response": 17443,
+          "verified_words": 1536,
+          "forward_transforms": 0,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        },
+        {
+          "request": 2,
+          "matrix_words": 7680,
+          "input_words": 1280,
+          "twiddle_words": 0,
+          "config_words": 0,
+          "simultaneous_load_config_edges": 0,
+          "core_cycles": 14178,
+          "first_read_response": 16078,
+          "final_stream_word": 23140,
+          "final_read_response": 23143,
+          "verified_words": 1536,
+          "forward_transforms": 5,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        },
+        {
+          "request": 3,
+          "matrix_words": 7680,
+          "input_words": 0,
+          "twiddle_words": 0,
+          "config_words": 0,
+          "simultaneous_load_config_edges": 0,
+          "core_cycles": 9758,
+          "first_read_response": 10378,
+          "final_stream_word": 17440,
+          "final_read_response": 17443,
+          "verified_words": 1536,
+          "forward_transforms": 0,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        }
+      ]
+    },
+    {
+      "controller": "tta",
+      "policy": "rewrite_single_entry",
+      "sequence_cycles": 81428,
+      "requests": [
+        {
+          "request": 0,
+          "matrix_words": 7680,
+          "input_words": 1280,
+          "twiddle_words": 256,
+          "config_words": 42,
+          "simultaneous_load_config_edges": 42,
+          "core_cycles": 14178,
+          "first_read_response": 16334,
+          "final_stream_word": 23396,
+          "final_read_response": 23399,
+          "verified_words": 1536,
+          "forward_transforms": 5,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        },
+        {
+          "request": 1,
+          "matrix_words": 7680,
+          "input_words": 0,
+          "twiddle_words": 0,
+          "config_words": 42,
+          "simultaneous_load_config_edges": 42,
+          "core_cycles": 9758,
+          "first_read_response": 10378,
+          "final_stream_word": 17440,
+          "final_read_response": 17443,
+          "verified_words": 1536,
+          "forward_transforms": 0,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        },
+        {
+          "request": 2,
+          "matrix_words": 7680,
+          "input_words": 1280,
+          "twiddle_words": 0,
+          "config_words": 42,
+          "simultaneous_load_config_edges": 42,
+          "core_cycles": 14178,
+          "first_read_response": 16078,
+          "final_stream_word": 23140,
+          "final_read_response": 23143,
+          "verified_words": 1536,
+          "forward_transforms": 5,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        },
+        {
+          "request": 3,
+          "matrix_words": 7680,
+          "input_words": 0,
+          "twiddle_words": 0,
+          "config_words": 42,
+          "simultaneous_load_config_edges": 42,
+          "core_cycles": 9758,
+          "first_read_response": 10378,
+          "final_stream_word": 17440,
+          "final_read_response": 17443,
+          "verified_words": 1536,
+          "forward_transforms": 0,
+          "inverse_transforms": 6,
+          "mac_commands": 30,
+          "store_commands": 6
+        }
+      ]
+    }
+  ],
+  "negative_controls": [
+    {
+      "controller": "dedicated",
+      "fault": "USE_PREVIOUS_VECTOR",
+      "request": 2,
+      "first_wrong_output_address": 0
+    },
+    {
+      "controller": "tta",
+      "fault": "USE_PREVIOUS_VECTOR",
+      "request": 2,
+      "first_wrong_output_address": 0
+    }
+  ]
+}

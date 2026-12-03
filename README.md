@@ -1,25 +1,36 @@
 # ML-DSA TTA Lab
 
-**Run the same lattice matrix product on a four-slot transport-triggered accelerator and a hardwired controller.** Both drive the same polynomial memories, transform engine, modular multiply-accumulate engine and writeback port. Change the schedule, then check exactly which clock edges move.
+**Change an FPGA accelerator's schedule and see which results arrive earlier.** This lab runs the same ML-DSA polynomial matrix product on a programmable four-slot TTA and a hardwired controller. Both drive the same memories, transform, modular multiply-accumulate and writeback engines.
 
-[中文说明](docs/zh.md) · [Edit a schedule](docs/schedules.md) · [Parent interface](docs/parent.md) · [Run Vivado](vivado/README.md)
+[中文说明](docs/zh.md) · [Schedule workbench](docs/workbench.md) · [Parent interface](docs/parent.md) · [Run Vivado](vivado/README.md)
 
 ## Run the experiment
 
 Install **Python 3.10+** and **Icarus Verilog** with `iverilog` and `vvp` on your PATH. The simulations use only the Python standard library. From the repository root:
 
 ```sh
-python tools/parallelism.py
+python tools/workbench.py --priority-row 5
 ```
 
-```text
-Identical 1,536 coefficients. One compiled TTA, two program images.
-Serialized: 23,185 cycles. Overlapped: 14,178 cycles. Ratio: 1.635x.
-```
+**Row 5 reaches the host 6,810 cycles earlier.** Both schedules deliver the complete result in the same number of cycles. A fixed controller with the new schedule matches the compute trace. If the host can change matrix layout and translate row addresses, the original fixed circuit can deliver the same row early.
 
-The script compiles the hardware once and loads two different programs. Both issue five forward transforms, thirty modular accumulation commands, six inverse transforms and six stores. The first timeline below waits for each command to finish. The second starts independent commands as soon as their operands and engines are available. On 774 edges all three engines have a command in flight. Each run checks every coefficient against the reference and reads it back through the result RAM port. [Measured command intervals](evidence/parallelism.json)
+![Prioritizing row 5 advances its visible completion from 23,438 to 16,628 cycles. Both full readbacks finish at cycle 24,976.](docs/row-priority.png)
 
-![Measured issue-to-completion intervals for all 47 commands. With a common time axis, the overlapped schedule finishes at 14,178 cycles while the serial program takes 23,185.](docs/engine-trace.png)
+Open `build/workbench/index.html` to explore the three engines on a shared clock axis. Change `13920` to `13928` on the final `store` line of `build/workbench/try-jobs-1.txt`, then run `python tools/workbench.py --schedule build/workbench/try-jobs-1.txt`. Both cores take eight more cycles. The tool checks every physical write and synchronous read against the same 1,536 golden coefficients. [Edit and compare schedules](docs/workbench.md)
+
+## What the comparisons show
+
+| Experiment | Measured result |
+|---|---|
+| [Engine overlap](evidence/parallelism.json) | One TTA image executes the commands sequentially in 23,185 cycles. An overlapped image takes 14,178, as does hardwired control of the same schedule. |
+| [Active slots](docs/issue-width.md) | One active move lane can maintain three engines in flight and reach 14,178 / 54,885 compute cycles for one / four jobs. |
+| [Pack the program](docs/packing.md) | Four jobs need 123 program words instead of 166 at the same minimum compute latency. Serial configuration saves 43 host cycles. |
+| [Switch matrix shapes live](docs/shape-switch.md) | A 4 × 4 request takes 12,409 warm cycles through readback on both shape-aware controllers, versus 13,763 on a padded fixed 6 × 5 engine. |
+| [Keep data resident](docs/residency.md) | Reusing loaded operands, overlapping configuration and reading results as they arrive brings both controllers to 77,468 host cycles for four requests. |
+
+The recurring benefit of TTA is changing the schedule of an already-built accelerator while keeping the same compute fabric. The strongest fixed baselines receive each known schedule and share its throughput. Hardware that only has to support one known workload can use a smaller controller.
+
+[Experiment hypotheses, controls and scope](docs/experiments.md)
 
 ## Does programmability cost cycles?
 
@@ -44,7 +55,7 @@ Hardware cost depends on the baseline. In one **bare-core** Kintex-7 implementat
 | `python tools/verify_parent.py` | Run eight host-interface comparisons and check RAM writes, registered output, and synchronous readback. |
 | `python tools/reference.py` | Check the numerical fixtures using direct interpolation and schoolbook negacyclic multiplication. No HDL tools required. |
 
-To try a design change, move one store in the [single-job schedule](schedules/jobs-1.txt), regenerate both encodings and predict when the first different write appears. The [walkthrough](docs/schedules.md) includes a change with a known answer. The plot above can be redrawn from fresh simulator output with `python tools/parallelism.py --json build/parallelism.json`, then `python tools/plot_trace.py build/parallelism.json build/trace.png` with Matplotlib installed.
+The [schedule format](docs/schedules.md) describes operand descriptors, dependency edges and how both encodings are generated. To regenerate the figure, run `python tools/plot_row_priority.py build/workbench/measurements.json docs/row-priority.png` with Matplotlib after the default workbench command.
 
 ## The 100 MHz test
 
