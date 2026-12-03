@@ -1,0 +1,29 @@
+name: RTL and golden vectors
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y iverilog tcl
+      - name: Check timing report verdicts
+        run: tclsh tests/test_timing.tcl
+      - name: Check polynomial reference, both schedules and raw cores
+        run: python3 tools/verify.py --full
+      - name: Check both registered parents
+        run: python3 tools/verify_parent.py
+      - name: Compare program images on one compiled accelerator
+        run: |
+          python3 tools/parallelism.py --json /tmp/measured.json
+          diff evidence/parallelism.json /tmp/measured.json
