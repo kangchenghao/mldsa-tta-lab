@@ -13,6 +13,15 @@ For the packed one- and four-job tables together, the indexed encoding uses **23
 
 These are Yosys 0.70 `synth_xilinx` cell counts for XC7 before placement. Logic LUTs count LUT1 through LUT6. Every parent contains four DSP48E1s, ten RAMB18E1s and 51 RAMB36E1s. Changing the controller can affect optimization throughout the flattened netlist. The mapper reports all primitive counts and input hashes. A clock-frequency or routed utilization comparison would require implementing the alternatives on the target FPGA.
 
+### Does that ranking survive a mapper change?
+
+Yosys 0.70 uses ABC9 in its default XC7 flow. Rerun `python tools/map_fixed_sequence.py --no-wide-lut` to apply `-nowidelut` to every candidate. The flag disables the use of MUXF resources for implementing wide LUTs. With that single change, the packed absolute and indexed parents use **6,975 and 6,704** logic LUTs respectively, reversing their default-flow order. All four alternate-flow parents map to zero MUXF7/MUXF8 primitives and retain the same FF, DSP and block-RAM counts as their original counterparts. The standalone indexed decoder remains smaller in both flows. [Alternate flow and all cell counts](../evidence/fixed_sequence_xc7_nowidelut.json)
+
+| Full parent, logic LUT1–LUT6 | Default flow | `-nowidelut` |
+|---|---:|---:|
+| Shipped absolute / indexed | 8,819 / 8,604 | 6,982 / 6,769 |
+| Packed absolute / indexed | 6,981 / 8,538 | 6,975 / 6,704 |
+
 ## Run it
 
 ```sh

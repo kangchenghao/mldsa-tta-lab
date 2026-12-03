@@ -27,7 +27,7 @@ module shape_switch_tb #(parameter CONTROLLER=0);
     integer responses_last, idle_after_compute;
     integer loads, configs, writes, responses, visible_wanted, addr;
     integer forwards, inverses, macs, stores;
-    integer tiled, manifest, num_loads, selector, drain_edge, config_edge;
+    integer tiled, manifest, num_loads, selector, drain_edge, skip_discarded;
     reg checking=0, run_started=0;
     reg [1535:0] written, streamed;
     integer pending1, pending2;
@@ -46,6 +46,7 @@ module shape_switch_tb #(parameter CONTROLLER=0);
             !$value$plusargs("FULL_WORDS=%d", full_words) ||
             !$value$plusargs("SMALL_WORDS=%d", small_words)) $fatal(1,"missing arguments");
         tiled=$test$plusargs("TILES");
+        skip_discarded=$test$plusargs("DISCARD_PADDING");
         if (tiled) begin
             manifest=$fopen("transactions.txt","r");
             if (!manifest) $fatal(1,"missing tile manifest");
@@ -74,6 +75,8 @@ module shape_switch_tb #(parameter CONTROLLER=0);
                     num_loads<=0 || num_loads>16384 || size>num_loads || requested>generated ||
                     generated>1536 || !(selector==0 || selector==1)) $fatal(1,"bad tile manifest");
                 base=selector ? 64 : 0;
+                if (CONTROLLER==0 && req>=2 && size>0 && $test$plusargs("REPLACE_ENTRY"))
+                    $readmemh($sformatf("phase%0d.hex",req),programs,base,base+size-1);
                 $readmemh($sformatf("loads-%0d.hex",req),transfers,0,num_loads-1);
                 for (i=0;i<num_loads;i=i+1) begin
                     // Independent config and operand ports may accept together.
@@ -153,9 +156,11 @@ module shape_switch_tb #(parameter CONTROLLER=0);
         if (checking && dut.core_valid===1'b1) begin
             addr=dut.core_job*1536+dut.core_row*256+dut.core_index;
             if ((^addr)===1'bx || addr>=generated || written[addr] ||
-                (^gold[req*1536+addr])===1'bx || dut.core_data!=={9'd0,gold[req*1536+addr]} ||
-                dut.core.dp.output_words[addr]!==gold[req*1536+addr])
-                $fatal(1,"incorrect physical write request %0d address %0d",req,addr);
+                ((!skip_discarded || addr<requested) && ((^gold[req*1536+addr])===1'bx ||
+                    dut.core_data!=={9'd0,gold[req*1536+addr]})) ||
+                dut.core.dp.output_words[addr]!==dut.core_data[22:0])
+                $fatal(1,"incorrect physical write request %0d address %0d expected=%06x got=%06x",
+                       req,addr,gold[req*1536+addr],dut.core_data);
             written[addr]=1;
             writes=writes+1;
             physical_last=cycle;
@@ -167,7 +172,7 @@ module shape_switch_tb #(parameter CONTROLLER=0);
         if (checking && out_valid===1'b1) begin
             addr=out_job*1536+out_row*256+out_index;
             if ((^addr)===1'bx || addr>=generated || !written[addr] || streamed[addr] ||
-                out_data!=={9'd0,gold[req*1536+addr]})
+                ((!skip_discarded || addr<requested) && out_data!=={9'd0,gold[req*1536+addr]}))
                 $fatal(1,"incorrect host stream request %0d address %0d",req,addr);
             streamed[addr]=1;
             if (addr<requested) visible_wanted=visible_wanted+1;

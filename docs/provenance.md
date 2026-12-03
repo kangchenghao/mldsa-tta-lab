@@ -21,6 +21,8 @@ The reference reconstructs the coefficient-domain matrix from the evaluations at
 
 The raw-core scoreboard checks individual command issue and completion edges, every physical result write, and a synchronous RAM readback after the last write. The registered parent has its own host-side scoreboard and separately measures when results become visible at its boundary.
 
+The [shape-switch experiment](shape-switch.md) additionally covers the 4 × 4 matrix dimensions using a resident submatrix. The [tiling experiment](tiling.md) creates two further independent 8 × 7 matrix/vector pairs and checks the joined product against the schoolbook oracle. Each experiment lists its specific inputs, controller variants and timed boundary.
+
 ### Authorship and distribution
 
 The project owner selected the comparison and the acceptance criteria. OpenAI Codex assisted with design iteration, implementation, test execution, analysis and documentation. Claude-assisted design reviews contributed suggestions that were checked against the RTL and measured results. The original FPGA implementation measurements were supplied by a collaborator running Vivado. The release contains project-authored logic, generated numerical examples and evidence summaries. The academic standard and development tools are externally maintained. This repository's source files, fixtures and project documentation use the [MIT License](../LICENSE).

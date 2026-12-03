@@ -21,6 +21,14 @@ def makespan(events):
     return max(e.tick + SERVICE[e.op] for e in events)
 
 
+def delay_first_inverse(events, edges):
+    """Insert a gap before the first inverse, preserving all later relative distances."""
+    if edges < 0:
+        raise ValueError("The inserted gap must be nonnegative")
+    start = next(e.tick for e in events if e.op == "inv")
+    return [replace(e, tick=e.tick + edges) if e.tick >= start else e for e in events]
+
+
 def compute_lower_bound(jobs):
     """Inclusive core start to final write, for this command DAG and service times."""
     transform = jobs * (5 * SERVICE["fwd"] + 6 * SERVICE["inv"])
@@ -39,7 +47,7 @@ def packet_lower_bound(jobs):
     return 30 * jobs + 3 + int(jobs == 1)
 
 
-def retime_one(events, jobs, which, deadline, reverse):
+def retime_one(events, jobs, which, deadline, reverse, job_deadlines=None):
     """Maximize issue coincidences for one engine, fixing the other two and command order."""
     graph = dependencies(jobs)
     by_key = {key(e): e for e in events}
@@ -47,6 +55,9 @@ def retime_one(events, jobs, which, deadline, reverse):
     anchors = sorted({e.tick for e in events if engine(e.op) != which})
     releases = {key(e): 0 for e in commands}
     latest = {key(e): deadline - SERVICE[e.op] for e in commands}
+    if which == "store" and job_deadlines:
+        for event in commands:
+            latest[key(event)] = min(deadline, job_deadlines.get(event.job, deadline)) - SERVICE["store"]
     if commands[0].tick == 0:
         latest[key(commands[0])] = 0  # The controller starts by issuing the first packet.
     for child, parents in graph.items():
@@ -96,12 +107,15 @@ def retime_one(events, jobs, which, deadline, reverse):
                   key=lambda e: (e.tick, e.op, e.job, e.row, e.col))
 
 
-def compact(events, jobs, *, keep_write_times=False):
+def compact(events, jobs, *, keep_write_times=False, job_deadlines=None):
     """Minimize packet count heuristically, breaking ties toward earlier row visibility."""
     validate(events, jobs)
+    if job_deadlines and any(e.tick + SERVICE["store"] > job_deadlines[e.job]
+                             for e in events if e.op == "store" and e.job in job_deadlines):
+        raise ValueError("The supplied schedule must already meet the requested job deadlines")
     deadline = makespan(events)
     def rank(plan):
-        return len(packets(plan)), tuple(e.tick for e in plan if e.op == "store")
+        return len(packets(plan)), makespan(plan), tuple(e.tick for e in plan if e.op == "store")
 
     best = events
     engines = ("transform", "mac") if keep_write_times else ("transform", "mac", "store")
@@ -111,7 +125,7 @@ def compact(events, jobs, *, keep_write_times=False):
             previous = len(packets(plan))
             while True:
                 for which in order:
-                    plan = retime_one(plan, jobs, which, deadline, reverse)
+                    plan = retime_one(plan, jobs, which, deadline, reverse, job_deadlines)
                 size = len(packets(plan))
                 if rank(plan) < rank(best):
                     validate(plan, jobs)
@@ -126,12 +140,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, choices=(1, 4), default=1)
     parser.add_argument("--input", type=Path, help="start from this validated schedule instead of the shipped one")
+    parser.add_argument("--delay-first-inverse", type=int, default=0, metavar="EDGES",
+                        help="insert a gap before the first inverse, then pack against that deadline")
     parser.add_argument("--keep-write-times", action="store_true",
                         help="preserve the exact issue edge of every output store")
     parser.add_argument("--write", type=Path, help="write the retimed issue schedule to this file")
     args = parser.parse_args()
     original = load_events(args.jobs, args.input)
-    result = compact(original, args.jobs, keep_write_times=args.keep_write_times)
+    if args.delay_first_inverse < 0:
+        parser.error("--delay-first-inverse must be nonnegative")
+    delayed = delay_first_inverse(original, args.delay_first_inverse)
+    result = compact(delayed, args.jobs, keep_write_times=args.keep_write_times)
     print(f"{args.jobs} job(s): {len(packets(original))} -> {len(packets(result))} program words; "
           f"{makespan(result):,} compute cycles. Lower bounds: {compute_lower_bound(args.jobs):,} "
           f"cycles and {packet_lower_bound(args.jobs)} words at that latency without extra row deadlines.")

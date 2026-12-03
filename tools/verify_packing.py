@@ -6,15 +6,18 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from optimize_schedule import compact, compute_lower_bound, packet_lower_bound
+from optimize_schedule import compact, compute_lower_bound, delay_first_inverse, packet_lower_bound
 from schedule import load_events
 from workbench import measure
 
 
 def plans_for(jobs):
     stock = load_events(jobs)
-    return {"stock": stock, "fixed_writes": compact(stock, jobs, keep_write_times=True),
-            "packed": compact(stock, jobs)}
+    plans = {"stock": stock, "fixed_writes": compact(stock, jobs, keep_write_times=True),
+             "packed": compact(stock, jobs)}
+    if jobs == 1:
+        plans["one_extra_edge"] = compact(delay_first_inverse(stock, 1), jobs)
+    return plans
 
 
 def check_case(work, jobs, seed, plans):
@@ -24,10 +27,13 @@ def check_case(work, jobs, seed, plans):
     for name, pair in measurements.items():
         tta, fixed = pair["tta"], pair["dedicated"]
         words = tta["program_words"]
-        if fixed["core_cycles"] != compute_lower_bound(jobs):
-            raise ValueError(f"{name}: expected a schedule attaining the transform bound")
+        allowed_extra = int(name == "one_extra_edge")
+        if fixed["core_cycles"] != compute_lower_bound(jobs) + allowed_extra:
+            raise ValueError(f"{name}: incorrect latency relative to the transform bound")
         if name == "packed" and words != packet_lower_bound(jobs):
             raise ValueError(f"{name}: packed program exceeds the packet lower bound")
+        if name == "one_extra_edge" and words != 33:
+            raise ValueError("The relaxed single-job schedule should attain the absolute word bound")
         if tta["cold_readback_cycles"] != fixed["cold_readback_cycles"] + words:
             raise ValueError(f"{name}: unexpected cold configuration cost")
         shifts = []
@@ -44,6 +50,8 @@ def check_case(work, jobs, seed, plans):
                           tta_cold_readback_cycles=tta["cold_readback_cycles"],
                           dedicated_cold_readback_cycles=fixed["cold_readback_cycles"],
                           changed_row_edges=shifts)
+    if jobs == 1 and rows["packed"]["tta_cold_readback_cycles"] != rows["one_extra_edge"]["tta_cold_readback_cycles"]:
+        raise ValueError("The one-cycle relaxation must trade exactly one configuration edge")
     return rows
 
 
@@ -71,7 +79,7 @@ def main():
                   matrix_seed_indices=[0, 1], controllers=["tta", "dedicated"],
                   verified_coefficients_per_case={"1": 1536, "4": 6144},
                   changed_row_fields=["job", "row", "edge_delta_from_stock_excluding_configuration"],
-                  cases=24, results=results)
+                  cases=28, results=results)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")

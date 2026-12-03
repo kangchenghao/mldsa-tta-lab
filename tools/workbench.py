@@ -31,9 +31,9 @@ def write_editable_schedule(out, jobs):
     return path
 
 
-def compile_parent(work, programmable, include):
+def compile_parent(work, programmable, include, *, rtl=RTL):
     image = work / ("programmable.vvp" if programmable else "fixed.vvp")
-    sources = [RTL / (name + ".sv") for name in
+    sources = [rtl / (name + ".sv") for name in
                ("datapath", "dedicated", "tta_control", "mldsa_accel", "parent")]
     execute([executable("iverilog"), "-g2012", "-s", "parent_tb",
              f"-Pparent_tb.PROGRAMMABLE={int(programmable)}", "-I", include,
@@ -60,7 +60,7 @@ def read_measurement(log, plan, jobs, seed, program_words, host_row, services=No
             for i in range(256):
                 physical = (e.job * 6 + e.row) * 256 + i
                 logical = (e.job * 6 + logical_row) * 256 + i
-                expected_writes[physical] = (e.tick + 2 + i, golden[logical])
+                expected_writes[physical] = (e.tick + services["store"] - 256 + i, golden[logical])
 
     for line in log.splitlines():
         fields = line.split()
@@ -104,7 +104,7 @@ def read_measurement(log, plan, jobs, seed, program_words, host_row, services=No
                 intervals=sorted(intervals))
 
 
-def measure(work, plans, jobs, seed, *, host_first_row=None, literal_plans=()):
+def measure(work, plans, jobs, seed, *, host_first_row=None, literal_plans=(), tta_rtl=RTL):
     """Compile the TTA once, replay each program and a matching hardwired table.
 
     All counts are observed on registered parents. row_ready_cycles[job][row] is
@@ -117,7 +117,7 @@ def measure(work, plans, jobs, seed, *, host_first_row=None, literal_plans=()):
     inputs.mkdir(exist_ok=True)
     for name in (f"matrix-{seed}.hex", f"expected-{seed}.hex", "y.hex", "zetas.hex", "programs.hex"):
         shutil.copyfile(VECTORS / name, inputs / name)
-    tta_image = compile_parent(work, True, RTL)
+    tta_image = compile_parent(work, True, RTL, rtl=tta_rtl)
 
     def simulate(image, plan, config_words, *, rom=None, host_row=0):
         options = [f"+JOBS={jobs}", f"+SEED={seed}", "+WORKBENCH", f"+HOST_FIRST_ROW={host_row}"]

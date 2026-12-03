@@ -18,21 +18,22 @@ MODES = ((6, 5), (4, 4), (6, 5), (4, 4))
 CONTROLLERS = ("tta", "fixed_both", "fixed_6x5")
 
 
-def tile_schedule(rows, columns, *, finish=True):
+def tile_schedule(rows, columns, *, finish=True, forward=True):
     """Issue a single-job tile through the named physical column banks."""
     events = []
     mac_free = 0
     row_ready = [0] * rows
     for position, column in enumerate(columns):
         start = position * schedule.SERVICE["fwd"]
-        events.append(schedule.Event(start, "fwd", 0, -1, column))
-        mac_free = max(mac_free, start + schedule.SERVICE["fwd"] - 1)
+        if forward:
+            events.append(schedule.Event(start, "fwd", 0, -1, column))
+            mac_free = max(mac_free, start + schedule.SERVICE["fwd"] - 1)
         for row in range(rows):
             events.append(schedule.Event(mac_free, "mac", 0, row, column))
             mac_free += schedule.SERVICE["mac"]
             row_ready[row] = mac_free - 1
     if finish:
-        transform_free = len(columns) * schedule.SERVICE["fwd"]
+        transform_free = len(columns) * schedule.SERVICE["fwd"] if forward else 0
         for row in range(rows):
             start = max(transform_free, row_ready[row])
             events.append(schedule.Event(start, "inv", 0, row, -1))

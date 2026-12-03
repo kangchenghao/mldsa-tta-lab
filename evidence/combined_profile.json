@@ -1,0 +1,148 @@
+{
+  "packet_bits": 28,
+  "jobs_seeds": {
+    "1j_s0": {
+      "core_cycles": 12589,
+      "cold_readback_cycles": 23392,
+      "program_words": 47,
+      "checked_coefficients": 1536,
+      "row_ready_cycles": [
+        [
+          16369,
+          17466,
+          18563,
+          19660,
+          20757,
+          21854
+        ]
+      ]
+    },
+    "1j_s1": {
+      "core_cycles": 12589,
+      "cold_readback_cycles": 23392,
+      "program_words": 47,
+      "checked_coefficients": 1536,
+      "row_ready_cycles": [
+        [
+          16369,
+          17466,
+          18563,
+          19660,
+          20757,
+          21854
+        ]
+      ]
+    },
+    "4j_s0": {
+      "core_cycles": 48526,
+      "cold_readback_cycles": 67918,
+      "program_words": 188,
+      "checked_coefficients": 6144,
+      "row_ready_cycles": [
+        [
+          21183,
+          22280,
+          23377,
+          24474,
+          25571,
+          26668
+        ],
+        [
+          33250,
+          34347,
+          35444,
+          36541,
+          37638,
+          38735
+        ],
+        [
+          49705,
+          50802,
+          51899,
+          52996,
+          54093,
+          55190
+        ],
+        [
+          56287,
+          57384,
+          58481,
+          59578,
+          60675,
+          61772
+        ]
+      ]
+    },
+    "4j_s1": {
+      "core_cycles": 48526,
+      "cold_readback_cycles": 67918,
+      "program_words": 188,
+      "checked_coefficients": 6144,
+      "row_ready_cycles": [
+        [
+          21183,
+          22280,
+          23377,
+          24474,
+          25571,
+          26668
+        ],
+        [
+          33250,
+          34347,
+          35444,
+          36541,
+          37638,
+          38735
+        ],
+        [
+          49705,
+          50802,
+          51899,
+          52996,
+          54093,
+          55190
+        ],
+        [
+          56287,
+          57384,
+          58481,
+          59578,
+          60675,
+          61772
+        ]
+      ]
+    }
+  },
+  "mapping": {
+    "top": "mldsa_parent",
+    "primitive_counts": {
+      "CARRY4": 173,
+      "DSP48E1": 4,
+      "FDRE": 1795,
+      "FDSE": 1,
+      "INV": 159,
+      "LUT2": 735,
+      "LUT3": 2848,
+      "LUT4": 1094,
+      "LUT5": 1341,
+      "LUT6": 543,
+      "RAM64M": 40,
+      "RAMB18E1": 10,
+      "RAMB36E1": 51,
+      "SRL16E": 70
+    },
+    "source_sha256_lf": {
+      "datapath.sv": "417cc2cf9e8400b2cd3f3531d29cfdd4b662aaa723c5d7838c22fbd506ac839d",
+      "dedicated.sv": "3ed376194d432dd7e792dfc8af65b9c1104bbfc2484ae8f2fae1bb3212c3e0ea",
+      "tta_control.sv": "285bd681aef18b9450eb7015d224e8f5c6c161df90dcdd2ecc03e3a8a733fc0e",
+      "mldsa_accel.sv": "a5499603ac3f3d11d756939d7586fd293be38653ae8619f59bafd9326cb46ef7",
+      "parent.sv": "24fbbdcd56376e9e3fba458787b80397b4e316fde48a7e9a3b4ad88d508e6ff6",
+      "dedicated_table.svh": "57dd5f757b559bb857fb9efd12f2a66c3a6ee545d4cbd21544a5f83a587d8444",
+      "deferred_store.svh": "3a7d503d77b68463ab3b6a3fd0667eb1d8fdedbd532526eb59f4c1ab62cee2dd",
+      "inv256.svh": "86ba91a9931d177c2be20cf6b4001f0eb477dc7ac0c544932384b7d9195f0464"
+    }
+  },
+  "tool": "Yosys 0.70",
+  "command": "synth_xilinx -family xc7 -flatten -noiopad -noclkbuf -top mldsa_parent"
+}

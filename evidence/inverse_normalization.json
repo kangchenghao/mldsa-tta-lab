@@ -1,0 +1,565 @@
+{
+  "arithmetic": {
+    "canonical_residues": 8380417,
+    "inverse_256": 8347681,
+    "maximum_result": 8380416,
+    "wrong_without_carry": 8347680,
+    "wrong_with_unconditional_carry": 32737
+  },
+  "controls": {
+    "each_profile": [
+      "abort final inverse round",
+      "abort store with pending writes",
+      "repeat normalized store",
+      "col0 refill returns raw row",
+      "col0 refill on inverse completion edge",
+      "store on inverse completion edge",
+      "refill on final store edge",
+      "early transform cannot reissue before ready",
+      "forward on separate y bank while accumulator is tagged"
+    ],
+    "cross_job_stores_per_profile": {
+      "banks": [
+        5,
+        6
+      ],
+      "words_checked": 1280,
+      "same_edge_forwarding": [
+        "match",
+        "mismatch"
+      ],
+      "adjacent_scaled_to_plain": 2
+    },
+    "same_bank_early_refill": {
+      "before_final_store_edge": [
+        1,
+        2
+      ],
+      "normal_simulation": "bank collision rejected",
+      "two_edges_early_without_guard": "256 exact store words"
+    },
+    "deferred_expected_failures": [
+      "MAC reads a tagged row",
+      "inverse reads a tagged row",
+      "missing carry corrupts a physical output write"
+    ]
+  },
+  "profiles": {
+    "existing": {
+      "service_edges": {
+        "fwd": 1097,
+        "inv": 1362,
+        "mac": 266,
+        "store": 258
+      },
+      "runs": [
+        {
+          "controller": "dedicated",
+          "jobs": 1,
+          "seed": 0,
+          "core_cycles": 14178,
+          "cold_readback_cycles": 24934,
+          "program_words": 0,
+          "checked_coefficients": 1536,
+          "row_ready_cycles": [
+            [
+              16586,
+              17948,
+              19310,
+              20672,
+              22034,
+              23396
+            ]
+          ]
+        },
+        {
+          "controller": "dedicated",
+          "jobs": 1,
+          "seed": 1,
+          "core_cycles": 14178,
+          "cold_readback_cycles": 24934,
+          "program_words": 0,
+          "checked_coefficients": 1536,
+          "row_ready_cycles": [
+            [
+              16586,
+              17948,
+              19310,
+              20672,
+              22034,
+              23396
+            ]
+          ]
+        },
+        {
+          "controller": "dedicated",
+          "jobs": 4,
+          "seed": 0,
+          "core_cycles": 54885,
+          "cold_readback_cycles": 74089,
+          "program_words": 0,
+          "checked_coefficients": 6144,
+          "row_ready_cycles": [
+            [
+              21259,
+              22621,
+              23983,
+              25345,
+              26707,
+              28069
+            ],
+            [
+              34916,
+              36278,
+              37640,
+              39002,
+              40364,
+              41726
+            ],
+            [
+              52961,
+              54323,
+              55685,
+              57047,
+              58409,
+              59771
+            ],
+            [
+              61133,
+              62495,
+              63857,
+              65219,
+              66581,
+              67943
+            ]
+          ]
+        },
+        {
+          "controller": "dedicated",
+          "jobs": 4,
+          "seed": 1,
+          "core_cycles": 54885,
+          "cold_readback_cycles": 74089,
+          "program_words": 0,
+          "checked_coefficients": 6144,
+          "row_ready_cycles": [
+            [
+              21259,
+              22621,
+              23983,
+              25345,
+              26707,
+              28069
+            ],
+            [
+              34916,
+              36278,
+              37640,
+              39002,
+              40364,
+              41726
+            ],
+            [
+              52961,
+              54323,
+              55685,
+              57047,
+              58409,
+              59771
+            ],
+            [
+              61133,
+              62495,
+              63857,
+              65219,
+              66581,
+              67943
+            ]
+          ]
+        },
+        {
+          "controller": "tta",
+          "jobs": 1,
+          "seed": 0,
+          "core_cycles": 14178,
+          "cold_readback_cycles": 24981,
+          "program_words": 47,
+          "checked_coefficients": 1536,
+          "row_ready_cycles": [
+            [
+              16633,
+              17995,
+              19357,
+              20719,
+              22081,
+              23443
+            ]
+          ]
+        },
+        {
+          "controller": "tta",
+          "jobs": 1,
+          "seed": 1,
+          "core_cycles": 14178,
+          "cold_readback_cycles": 24981,
+          "program_words": 47,
+          "checked_coefficients": 1536,
+          "row_ready_cycles": [
+            [
+              16633,
+              17995,
+              19357,
+              20719,
+              22081,
+              23443
+            ]
+          ]
+        },
+        {
+          "controller": "tta",
+          "jobs": 4,
+          "seed": 0,
+          "core_cycles": 54885,
+          "cold_readback_cycles": 74277,
+          "program_words": 188,
+          "checked_coefficients": 6144,
+          "row_ready_cycles": [
+            [
+              21447,
+              22809,
+              24171,
+              25533,
+              26895,
+              28257
+            ],
+            [
+              35104,
+              36466,
+              37828,
+              39190,
+              40552,
+              41914
+            ],
+            [
+              53149,
+              54511,
+              55873,
+              57235,
+              58597,
+              59959
+            ],
+            [
+              61321,
+              62683,
+              64045,
+              65407,
+              66769,
+              68131
+            ]
+          ]
+        },
+        {
+          "controller": "tta",
+          "jobs": 4,
+          "seed": 1,
+          "core_cycles": 54885,
+          "cold_readback_cycles": 74277,
+          "program_words": 188,
+          "checked_coefficients": 6144,
+          "row_ready_cycles": [
+            [
+              21447,
+              22809,
+              24171,
+              25533,
+              26895,
+              28257
+            ],
+            [
+              35104,
+              36466,
+              37828,
+              39190,
+              40552,
+              41914
+            ],
+            [
+              53149,
+              54511,
+              55873,
+              57235,
+              58597,
+              59959
+            ],
+            [
+              61321,
+              62683,
+              64045,
+              65407,
+              66769,
+              68131
+            ]
+          ]
+        }
+      ]
+    },
+    "deferred": {
+      "service_edges": {
+        "fwd": 1097,
+        "inv": 1097,
+        "mac": 266,
+        "store": 259
+      },
+      "runs": [
+        {
+          "controller": "dedicated",
+          "jobs": 1,
+          "seed": 0,
+          "core_cycles": 12589,
+          "cold_readback_cycles": 23345,
+          "program_words": 0,
+          "checked_coefficients": 1536,
+          "row_ready_cycles": [
+            [
+              16322,
+              17419,
+              18516,
+              19613,
+              20710,
+              21807
+            ]
+          ]
+        },
+        {
+          "controller": "dedicated",
+          "jobs": 1,
+          "seed": 1,
+          "core_cycles": 12589,
+          "cold_readback_cycles": 23345,
+          "program_words": 0,
+          "checked_coefficients": 1536,
+          "row_ready_cycles": [
+            [
+              16322,
+              17419,
+              18516,
+              19613,
+              20710,
+              21807
+            ]
+          ]
+        },
+        {
+          "controller": "dedicated",
+          "jobs": 4,
+          "seed": 0,
+          "core_cycles": 48526,
+          "cold_readback_cycles": 67730,
+          "program_words": 0,
+          "checked_coefficients": 6144,
+          "row_ready_cycles": [
+            [
+              20995,
+              22092,
+              23189,
+              24286,
+              25383,
+              26480
+            ],
+            [
+              33062,
+              34159,
+              35256,
+              36353,
+              37450,
+              38547
+            ],
+            [
+              49517,
+              50614,
+              51711,
+              52808,
+              53905,
+              55002
+            ],
+            [
+              56099,
+              57196,
+              58293,
+              59390,
+              60487,
+              61584
+            ]
+          ]
+        },
+        {
+          "controller": "dedicated",
+          "jobs": 4,
+          "seed": 1,
+          "core_cycles": 48526,
+          "cold_readback_cycles": 67730,
+          "program_words": 0,
+          "checked_coefficients": 6144,
+          "row_ready_cycles": [
+            [
+              20995,
+              22092,
+              23189,
+              24286,
+              25383,
+              26480
+            ],
+            [
+              33062,
+              34159,
+              35256,
+              36353,
+              37450,
+              38547
+            ],
+            [
+              49517,
+              50614,
+              51711,
+              52808,
+              53905,
+              55002
+            ],
+            [
+              56099,
+              57196,
+              58293,
+              59390,
+              60487,
+              61584
+            ]
+          ]
+        },
+        {
+          "controller": "tta",
+          "jobs": 1,
+          "seed": 0,
+          "core_cycles": 12589,
+          "cold_readback_cycles": 23392,
+          "program_words": 47,
+          "checked_coefficients": 1536,
+          "row_ready_cycles": [
+            [
+              16369,
+              17466,
+              18563,
+              19660,
+              20757,
+              21854
+            ]
+          ]
+        },
+        {
+          "controller": "tta",
+          "jobs": 1,
+          "seed": 1,
+          "core_cycles": 12589,
+          "cold_readback_cycles": 23392,
+          "program_words": 47,
+          "checked_coefficients": 1536,
+          "row_ready_cycles": [
+            [
+              16369,
+              17466,
+              18563,
+              19660,
+              20757,
+              21854
+            ]
+          ]
+        },
+        {
+          "controller": "tta",
+          "jobs": 4,
+          "seed": 0,
+          "core_cycles": 48526,
+          "cold_readback_cycles": 67918,
+          "program_words": 188,
+          "checked_coefficients": 6144,
+          "row_ready_cycles": [
+            [
+              21183,
+              22280,
+              23377,
+              24474,
+              25571,
+              26668
+            ],
+            [
+              33250,
+              34347,
+              35444,
+              36541,
+              37638,
+              38735
+            ],
+            [
+              49705,
+              50802,
+              51899,
+              52996,
+              54093,
+              55190
+            ],
+            [
+              56287,
+              57384,
+              58481,
+              59578,
+              60675,
+              61772
+            ]
+          ]
+        },
+        {
+          "controller": "tta",
+          "jobs": 4,
+          "seed": 1,
+          "core_cycles": 48526,
+          "cold_readback_cycles": 67918,
+          "program_words": 188,
+          "checked_coefficients": 6144,
+          "row_ready_cycles": [
+            [
+              21183,
+              22280,
+              23377,
+              24474,
+              25571,
+              26668
+            ],
+            [
+              33250,
+              34347,
+              35444,
+              36541,
+              37638,
+              38735
+            ],
+            [
+              49705,
+              50802,
+              51899,
+              52996,
+              54093,
+              55190
+            ],
+            [
+              56287,
+              57384,
+              58481,
+              59578,
+              60675,
+              61772
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

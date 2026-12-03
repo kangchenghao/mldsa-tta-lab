@@ -25,9 +25,12 @@ Open `build/workbench/index.html` to explore the three engines on a shared clock
 | [Engine overlap](evidence/parallelism.json) | One TTA image executes the commands sequentially in 23,185 cycles. An overlapped image takes 14,178, as does hardwired control of the same schedule. |
 | [Active slots](docs/issue-width.md) | One active move lane can maintain three engines in flight and reach 14,178 / 54,885 compute cycles for one / four jobs. |
 | [Pack the program](docs/packing.md) | Four jobs need 123 program words instead of 166 at the same minimum compute latency. Serial configuration saves 43 host cycles. |
+| [Prioritize one complete product](docs/batch-latency.md) | One selected job finishes 833 core cycles sooner. The batch finishes 264 cycles later. Either controller reaches both endpoints. |
 | [Switch matrix shapes live](docs/shape-switch.md) | A 4 × 4 request takes 12,409 warm cycles through readback on both shape-aware controllers, versus 13,763 on a padded fixed 6 × 5 engine. |
 | [Keep data resident](docs/residency.md) | Reusing loaded operands, overlapping configuration and reading results as they arrive brings both controllers to 77,468 host cycles for four requests. |
 | [Strengthen the fixed control](docs/fixed-sequence.md) | A fixed table indexed by event rather than absolute time preserves the output pins and their timing. Which version maps to fewer logic LUTs depends on the schedule and synthesis boundary. |
+| [Go beyond the resident matrix shape](docs/tiling.md) | Run an 8 × 7 product on the 6 × 5 datapath. Retain partial sums and transformed input vectors across launches. The TTA and a matching four-phase fixed controller each take 45,022 cycles through final readback. |
+| [Remove the inverse scaling pass](experiments/inverse-normalize/README.md) | Both controls take 48,526 compute cycles for four products, down from 54,885. An isolated datapath profile moves normalization into the store pipeline. |
 
 The recurring benefit of TTA is changing the schedule of an already-built accelerator while keeping the same compute fabric. The strongest fixed baselines receive each known schedule and share its throughput. Hardware that only has to support one known workload can use a smaller controller.
 
@@ -64,4 +67,4 @@ The earlier bare cores met setup at 10 ns but missed hold on external address in
 
 In **Vivado 2023.2** with Kintex-7 support, change to this repository's root and run `source run_all.tcl`. The flow runs XSim, then places and routes both parent designs targeting `xc7k325tffg676-2`. Return the generated `return_reports/<run-id>` folder. **The registered parent's 100 MHz routed result is pending.** Times in microseconds are populated only after a timing-qualified implementation. [Vivado steps and report interpretation](vivado/README.md)
 
-This experiment covers the matrix–vector kernel used in ML-DSA-65. Key generation, signing, verification, side-channel resistance and FIPS validation are outside its scope. All numerical inputs are synthetic. [Source, authorship and fixture construction](docs/provenance.md) · [MIT license](LICENSE)
+The base experiment covers the ML-DSA-65 matrix–vector kernel. The shape-switch and tiling tests use the dimensions of ML-DSA-44 and ML-DSA-87. All inputs are synthetic. The measured scope is polynomial matrix arithmetic. [Source, authorship and fixture construction](docs/provenance.md) · [MIT license](LICENSE)

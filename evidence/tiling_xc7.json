@@ -1,0 +1,65 @@
+{
+  "tool": "Yosys 0.70",
+  "command": "synth_xilinx -family xc7 -flatten -noiopad -noclkbuf -top <top>",
+  "scope": "Isolated, unplaced modules with all ports exposed. Both controllers share the same separately mapped datapath. The counts describe independent mappings.",
+  "modules": {
+    "tta": {
+      "top": "tta_control",
+      "primitive_counts": {
+        "CARRY4": 10,
+        "FDRE": 62,
+        "INV": 15,
+        "LUT2": 25,
+        "LUT3": 37,
+        "LUT4": 56,
+        "LUT5": 119,
+        "LUT6": 149,
+        "RAM64M": 104
+      },
+      "source_sha256_lf": {
+        "tta_control.sv": "92d7ba474df3718e488ff3b8aa1333eec3071b5bb4651c79f097bd5aa3953f6d"
+      }
+    },
+    "fixed_mixed": {
+      "top": "dedicated",
+      "primitive_counts": {
+        "CARRY4": 5,
+        "FDRE": 22,
+        "INV": 1,
+        "LUT2": 56,
+        "LUT3": 29,
+        "LUT4": 51,
+        "LUT5": 50,
+        "LUT6": 30
+      },
+      "source_sha256_lf": {
+        "dedicated.sv": "a3c9c3478100a3d279553bba7fad4e366c46a3d45902473876689832ee01af91",
+        "tile_phases.svh": "e704a5754adec4bd606277d7d24dbbaa8db32479e2eac57e213124fec5355460"
+      }
+    },
+    "shared_datapath": {
+      "top": "mldsa_datapath",
+      "primitive_counts": {
+        "CARRY4": 155,
+        "DSP48E1": 4,
+        "FDRE": 1548,
+        "FDSE": 12,
+        "INV": 134,
+        "LUT1": 72,
+        "LUT2": 675,
+        "LUT3": 1976,
+        "LUT4": 1597,
+        "LUT5": 2682,
+        "LUT6": 1353,
+        "MUXF7": 1428,
+        "MUXF8": 440,
+        "RAMB18E1": 10,
+        "RAMB36E1": 51,
+        "SRL16E": 70
+      },
+      "source_sha256_lf": {
+        "datapath.sv": "e5c968df4af62ca1fadce9479e40b9e29138366b396379f5f0bd2609393c289b"
+      }
+    }
+  }
+}

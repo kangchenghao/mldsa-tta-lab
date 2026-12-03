@@ -143,17 +143,21 @@ def fixed_fields(e):
     return [("s_job", e.job), ("s_row", e.row)]
 
 
-def fixed_table(events, jobs):
+def fixed_table(events, jobs=1, *, phase=None):
     """Generate hardwired issue cases for one entry, using the same validated events."""
+    if phase is not None and phase not in range(4):
+        raise ValueError("Four-launch phase must fit two bits")
+    bank = int(jobs == 4) if phase is None else phase
+    width = 19 if phase is None else 20
     lines = []
     for tick, group in packets(events):
-        selector = (int(jobs == 4) << 18) | tick
+        selector = (bank << 18) | tick
         mask = sum(1 << (e.descriptor()[0] - 1) for e in group)
         fields = [f"mask=3'b{mask:03b};"]
         fields.extend(f"{name}={value};" for e in group for name, value in fixed_fields(e))
         if tick == events[-1].tick:
             fields.append("last_bundle=1;")
-        lines.append(f"            19'd{selector}: begin {' '.join(fields)} end")
+        lines.append(f"            {width}'d{selector}: begin {' '.join(fields)} end")
     return lines
 
 
